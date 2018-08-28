@@ -2,8 +2,8 @@
 
 Rules of behavior:
 
-- For questions please create an issue
-- Pull requests are welcome for new API features and various integration features (like Cartage support)
-- Writing good explainers and documentation
+- If you want to **contribute**, submit a [pull request](https://github.com/matterinc/web3swift/pulls) against a development `develop` branch.
+- If you found a bug, have a question or have a feature request: [open an issue](https://github.com/matterinc/web3swift/issues).
+- If you are using `web3swift` in your app or know of an app that uses it, please add it to [this list](https://github.com/matterinc/web3swift/wiki/Apps-using-web3swift).
 
-That's it!
+That's it! Have fun! 🎉 
