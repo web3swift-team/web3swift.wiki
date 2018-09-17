@@ -1,5 +1,10 @@
 # Welcome to the web3swift wiki!
 
+### [Apps-using-web3swift](https://github.com/matterinc/web3swift/wiki/Apps-using-web3swift)
+
+### [UsageExamples](https://github.com/matterinc/web3swift/wiki/UsageExamples)
+
+
 Rules of behavior:
 
 - If you want to **contribute**, submit a [pull request](https://github.com/matterinc/web3swift/pulls) against a development `develop` branch.
