@@ -6,5 +6,6 @@ If you are using `web3swift` in your app or know of an app that uses it, please 
 * [Ethereum & ERC20Tokens Wallet](https://itunes.apple.com/us/app/ethereum-erc20tokens-wallet/id1386738877?ls=1&mt=8)
 * [BankexWallet](https://github.com/BANKEX/Pay-iOS)
 * [GeoChain](https://github.com/awallish/GeoChain)
-* [TRX-Wallet](https://github.com/NewHorizonLabs/TRX-Wallet)
+* [NewHorizonLabs/TRX-Wallet](https://github.com/NewHorizonLabs/TRX-Wallet)
+* [SteadyAction/EtherWalletKit](https://github.com/SteadyAction/EtherWalletKit)
 * [YOUR APP CAN BE THERE (click me)](https://github.com/matterinc/web3swift/wiki/Apps-using-web3swift/_edit) :wink:
