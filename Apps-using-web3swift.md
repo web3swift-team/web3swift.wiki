@@ -8,4 +8,7 @@ If you are using `web3swift` in your app or know of an app that uses it, please 
 * [GeoChain](https://github.com/awallish/GeoChain)
 * [NewHorizonLabs/TRX-Wallet](https://github.com/NewHorizonLabs/TRX-Wallet)
 * [SteadyAction/EtherWalletKit](https://github.com/SteadyAction/EtherWalletKit)
+* [UP Wallet/loopr-ios](https://github.com/Loopring/loopr-ios)
+* [MyENS Wallet](https://github.com/barrasso/enswallet)
+* [LoanStar](https://github.com/barrasso/loan-star)
 * [YOUR APP CAN BE THERE (click me)](https://github.com/matterinc/web3swift/wiki/Apps-using-web3swift/_edit) :wink:
