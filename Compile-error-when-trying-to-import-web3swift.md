@@ -8,8 +8,10 @@ import web3swift
 ```
 In my pod file, I have:
 ```swift
-pod 'web3swift', :git => 'https://github.com/MercuryProtocol/web3.swift.git' ```
+pod 'web3swift', :git => 'https://github.com/MercuryProtocol/web3.swift.git'
+ ```
 I have also tried the following fix which hasn't worked:
+
 Go to ```swift Build Settings```
 Search ```swift Framework Search Paths (case sensitive)```
 Double click on ```swift <Multiple values>```
