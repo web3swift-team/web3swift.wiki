@@ -1,7 +1,7 @@
 ###
 I am using the web3swift library and I managed to do some transactions, mostly gets (balanceOf, owner etc). I read the whole readme(documentation), but I am not quite sure, can we use this library to call functions from our custom smart contracts? For example I have store smart contract and I want to call the buy function from it? I saw that we can transfer eth and ERC20 tokens but that is not enough for me. Any help on this?
 
-ANSWER :
+### ANSWER :
  Yes, you can call any function on your custom smart contract. Here is an example.
 
 ```swift
