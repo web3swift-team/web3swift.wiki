@@ -28,7 +28,7 @@ let infura = Web3.InfuraMainnetWeb3()
             }
         }
     }  
-'''
+```
 
 Setting up the contract and ABI. You need contract address for this in Data or String format. let ethContractAddress = EthereumAddress("0xfa28eC7198028438514b49a3CF353BcA5541ce1d")! You can get the ABI of your contract directly from Remix IDE.
 Set up all the options you want.
