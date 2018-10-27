@@ -1,6 +1,9 @@
 
-### How to create raw transaction using web3swift?
+I'm working on a project related to blockchain and need to figure out how raw transaction can be possible. I got no reference for this as of now.
 
+I have tried matterinc/web3swift but unable to get exact thing.
+
+### Answer:
 ```swift
     var options = Web3Options.defaultOptions()
 
