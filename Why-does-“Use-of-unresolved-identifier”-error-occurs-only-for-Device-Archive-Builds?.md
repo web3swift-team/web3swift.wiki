@@ -9,7 +9,7 @@ I have no idea why this problem occurs exclusively when I try to build/archive f
 
 I'm hopeless about this issue as it goes beyond my knowledge, I'd really appreciate your help (the solutions from StackOverflow that I've tried did not work for me)
 
-ANSWER:
+### ANSWER:
 This issue has been resolved for the latest versions of web3_swift, since this issue is quite old now
 
 
