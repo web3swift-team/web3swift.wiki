@@ -15,3 +15,8 @@ let data = msgStr.data(using: .utf8)
 let signMsg = web3Rinkeby.wallet.signPersonalMessage(data!, account: address);
 
 print(signMsg);
+'''
+
+[TODO - Answer @skywinder]
+
+source: https://stackoverflow.com/questions/52455188/sign-any-message-with-the-user-s-private-key-and-verify-the-signature-on-ethereu/52600931#52600931
