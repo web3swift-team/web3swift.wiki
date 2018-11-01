@@ -26,6 +26,7 @@
     - no TxPool
     - no EIP681 support
     - no event loops
+
 But they've realized (and we've got it in nearest future realizes):
     - ERC-165
     - their lib is modular
