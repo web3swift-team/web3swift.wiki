@@ -366,9 +366,7 @@ Changed to:
         for index in 0..<(concatenatedBits.count / 22) {
             ...
 ```
-```swift 
-concatenatedBits.count
-``` is equal to 264. By dividing by 22, the for loop index now runs from 0 to 11.
+```swift  concatenatedBits.count ``` is equal to 264. By dividing by 22, the for loop index now runs from 0 to 11.
 [TODO - Answer @barrasso ]
 source: https://github.com/matterinc/web3swift/issues/79
 
