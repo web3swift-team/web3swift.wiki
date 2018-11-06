@@ -283,6 +283,8 @@ func prepareTransaction(parameters: Data, gasLimit: BigUInt = 27500, completion:
     }
 }
 ```
+[TODO - Answer @Anton Grigorev]
+source: https://stackoverflow.com/questions/50761595/how-to-use-custom-json-contract-with-web3swift
 
 ### Question #9 Export mnemonics function in web3swift library
 
@@ -300,3 +302,6 @@ When the user is creating his keystore you should ask him if he wants to save a 
 The simplest solution is to encrypt the phrase using users pincode and save it in some keystore.
 
 Hope I've answered your question!
+
+[TODO - Answer @ Anton Grigorev]
+source:https://stackoverflow.com/questions/51963782/export-mnemonics-function-in-web3swift-library
