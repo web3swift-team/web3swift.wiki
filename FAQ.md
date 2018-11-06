@@ -283,3 +283,20 @@ func prepareTransaction(parameters: Data, gasLimit: BigUInt = 27500, completion:
     }
 }
 ```
+
+### Question #9 Export mnemonics function in web3swift library
+
+I have a problem interacting with web3swift. I need to show mnemonics to my users when they want it. Is there a way to do it? I did a little research and found out that in trust wallet this could be done just with code:
+```swift 
+String(data: decryptedPK, encoding: .utf8)
+```
+However, in web3swift even the length in bytes of decryptedPK is different(82 in web3swift, 73 in Trust).
+
+ ### ANSWER:
+In web3swift there is no backward conversion from PK to the mnemonic. Also it is theoretically impossible to recover a phrase from a PK.
+
+When the user is creating his keystore you should ask him if he wants to save a passphrase. After seed phrase is converted to some initial entropy the “master key is derived” and the initial entropy is discarded.
+
+The simplest solution is to encrypt the phrase using users pincode and save it in some keystore.
+
+Hope I've answered your question!
