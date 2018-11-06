@@ -305,3 +305,13 @@ Hope I've answered your question!
 
 [TODO - Answer @ Anton Grigorev]
 source:https://stackoverflow.com/questions/51963782/export-mnemonics-function-in-web3swift-library
+
+### Question #10  please support Carthage
+I know it wont be easy because its dependencies do not support Cartharge :(
+but any change?
+
+### ANSWER: 
+I'll have a look what is the simplest way to make it work. Worst case I'll have to provide a custom repository for libsodium.
+
+[TODO - Answer @shamatar]
+source: https://github.com/matterinc/web3swift/issues/44
