@@ -11,4 +11,6 @@ If you are using `web3swift` in your app or know of an app that uses it, please 
 * [UP Wallet/loopr-ios](https://github.com/Loopring/loopr-ios)
 * [MyENS Wallet](https://github.com/barrasso/enswallet)
 * [LoanStar](https://github.com/barrasso/loan-star)
+* [AlphaWallet](https://github.com/AlphaWallet/alpha-wallet-ios)
+* [Follow_iOS](https://github.com/FollowInc/Follow_iOS)
 * [YOUR APP CAN BE THERE (click me)](https://github.com/matterinc/web3swift/wiki/Apps-using-web3swift/_edit) :wink:
