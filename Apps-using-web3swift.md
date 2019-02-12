@@ -13,4 +13,5 @@ If you are using `web3swift` in your app or know of an app that uses it, please 
 * [LoanStar](https://github.com/barrasso/loan-star)
 * [AlphaWallet](https://github.com/AlphaWallet/alpha-wallet-ios)
 * [Follow_iOS](https://github.com/FollowInc/Follow_iOS)
+* [Biomedical Data Sharing dApp - Geolocation](https://github.com/HD2i/Geolocation-iOS)
 * [YOUR APP CAN BE THERE (click me)](https://github.com/matterinc/web3swift/wiki/Apps-using-web3swift/_edit) :wink:
