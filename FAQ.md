@@ -55,7 +55,7 @@ let infura = Web3.InfuraMainnetWeb3()
         // 1
         let contract = infura.contract(someABI, at: ethContractAddress, abiVersion: 2)
         // 2
-        var options = Web3Options.defaultOptions()
+        var options = TransactionOptions.defaultOptions
         options.from = address
         // 3 
         let transactionIntermediate = contract?.method("accountExists", parameters:[address] as [AnyObject], options: options)
@@ -117,7 +117,7 @@ I have tried matterinc/web3swift but unable to get exact thing.
 
 ### Answer:
 ```swift
-    var options = Web3Options.defaultOptions()
+    var options = TransactionOptions.defaultOptions
 
     options.gasLimit = BigUInt(21000)
 
@@ -263,7 +263,7 @@ func prepareTransaction(parameters: Data, gasLimit: BigUInt = 27500, completion:
         let web3 = Web3.InfuraMainnetWeb3() //or any test network
         web3.addKeystoreManager(KeystoreManager.defaultManager)
 
-        var options = Web3Options.defaultOptions()
+        var options = TransactionOptions.defaultOptions
         options.from = ethAddressFrom
         options.value = 0 // or any other value you want to send
 
