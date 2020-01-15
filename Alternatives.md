@@ -1,7 +1,6 @@
 ### List of alternatives.
 
-There is a lot of different implementations of mobile web3 libraries. This wiki will help to compare them:
-With a quick review of the pros and cons of them.
+There are several alternative open-source projects in the web3 & swift field. But our library is the most technologically advanced and adopted by community. 
 
 1. 🚀 [web3swift (2.1.6)](https://github.com/matter-labs/web3swift) - **current repo 🚀**
    - __Web3 implementation in vanilla Swift for iOS ans macOS__
@@ -19,7 +18,7 @@ With a quick review of the pros and cons of them.
         - ✅ Event loops functionality
         - ✅ Supports Web3View - `WKWebView` with injected "web3" provider
         - ✅ Possibility to add / remove "middleware" that intercepts, modifies and even cancel transaction workflow on stages "before assembly", "after assembly" and "before submission"
-        - ✅ Literally following the standards:
+        - ✅ Literally following the BIP/EIP standards:
             - [x] [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) HD Wallets: Deterministic Wallet
             - [x] [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) (Seed phrases)
             - [x] [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) (Key generation prefixes)
@@ -63,16 +62,16 @@ With a quick review of the pros and cons of them.
 1. [Web3Swift.io (0.0.3)](https://github.com/zeriontech/Web3Swift)
    - __Web3 library for Swift. Construct and sign transactions, interact with smart contracts.__
    - `pod 'Web3Swift.io', '~> 0.0.3'`
-  - ❌ no TxPool
-    - ❌ no ENS
-    - ❌ no EIP681 support
-    - ❌ no event loops
-    - ❌ less support ERCs (only ERC-20)
+   - ❌ no TxPool
+   - ❌ no ENS
+   - ❌ no EIP681 support
+   - ❌ no event loops
+   - ❌ less support ERCs (only ERC-20)
 
 
 1. [web3swift.pod (2.1.10)](https://github.com/bankex/web3swift)
    - __Web3 implementation in pure Swift for iOS, macOS, tvOS, watchOS and Linux
-   - the project that core team of current repo did for the Bankex Foundation, that no longer supported. We continue our work in [this repo](https://github.com/matter-labs/web3swift). Just a small part of what makes our repo different from theirs.
+   - 🧊 development is frozen. We continue our work in [this repo](https://github.com/matter-labs/web3swift).
     - ❌ unreliable and too bad EIP681 parsing: [BANKEX](https://github.com/BANKEX/web3swift/blob/master/web3swift/EthURL/EthURL.swift), [MATTER](https://github.com/matterinc/web3swift/blob/develop/web3swift/Utils/Classes/EIP681.swift)
     - ❌ inconvenient, concise way to implement TxPool on promises: [BANKEX](https://github.com/BANKEX/web3swift/commit/621a172960bf1d2bce3be8923223e841bdd53aca), [MATTER](https://github.com/matterinc/web3swift/commit/45a7dabca468887b27789114b554a6671a415a0d)
     - ❌ not support ERCs
@@ -83,8 +82,8 @@ With a quick review of the pros and cons of them.
     - ❌ no TxPool
     - ❌ no Smart contracts interaction
     - ❌ no ENS
-    - no EIP-681 support
-    - no event loops
+    - ❌ no EIP-681 support
+    - ❌ no event loops
 
 
 1. [web3.swift (0.3.2)](https://github.com/argentlabs/web3.swift)
