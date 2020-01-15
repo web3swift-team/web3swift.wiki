@@ -70,7 +70,7 @@ With a quick review of the pros and cons of them.
     - ❌ less support ERCs (only ERC-20)
 
 
-1. [web3swift.pod (2.1.10)](https://github.com/bankex)
+1. [web3swift.pod (2.1.10)](https://github.com/bankex/web3swift)
    - __Web3 implementation in pure Swift for iOS, macOS, tvOS, watchOS and Linux
    - the project that core team of current repo did for the Bankex Foundation, that no longer supported. We continue our work in [this repo](https://github.com/matter-labs/web3swift). Just a small part of what makes our repo different from theirs.
     - ❌ unreliable and too bad EIP681 parsing: [BANKEX](https://github.com/BANKEX/web3swift/blob/master/web3swift/EthURL/EthURL.swift), [MATTER](https://github.com/matterinc/web3swift/blob/develop/web3swift/Utils/Classes/EIP681.swift)
