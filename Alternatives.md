@@ -60,11 +60,6 @@ With a quick review of the pros and cons of them.
     - ❌ no event loops
     - ❌ less supported ERCs (only ERC-20, ERC-165, ERC-721)
 
-1. [Web3Swift-SipHash (1.2.0)](https://github.com/Web3Swift/SipHash)
-   - __This is a temporary replacement for a currently abandoned https://github.com/attaswift/SipHash__
-   - `pod 'Web3Swift-SipHash', '~> 1.2.0'`
-
-
 1. [Web3Swift.io (0.0.3)](https://github.com/zeriontech/Web3Swift)
    - __Web3 library for Swift. Construct and sign transactions, interact with smart contracts.__
    - `pod 'Web3Swift.io', '~> 0.0.3'`
