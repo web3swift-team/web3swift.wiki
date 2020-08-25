@@ -6,9 +6,6 @@ If you are using web3swift in your app or know of an app that uses it, please ad
 
 #### [Alternatives](https://github.com/matterinc/web3swift/wiki/Alternatives)
 
-[We keep growing](https://star-history.t9t.io/#matter-labs/web3swift&Boilertalk/Web3.swift&MercuryProtocol/web3.swift&bankex/web3swift). Thank you for your support!
-
-
 Rules of behavior:
 
 - If you want to **contribute**, submit a [pull request](https://github.com/matterinc/web3swift/pulls) against a development `develop` branch.
@@ -18,5 +15,9 @@ Rules of behavior:
 
 Keep in mind that enchantments & pull requests to this repo are eligible for the [GitCoin grant program](https://gitcoin.co/grants/358/web3swift) that we received. 
 So if you are willing to contribute - don't hesitate to do this. I will make a bounty (by ETH or Dai) to reward your contribution!
+
+[We are keep growing](https://star-history.t9t.io/#matter-labs/web3swift&Boilertalk/Web3.swift&MercuryProtocol/web3.swift&bankex/web3swift). 
+Thank you for your support!
+
 
 That's it! Have fun! 🎉 
