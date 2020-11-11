@@ -2,7 +2,7 @@
 
 There are several alternative open-source projects in the web3 & swift field. But our library is the most technologically advanced and adopted by community. 
 
-[We are keep growing](https://star-history.t9t.io/#matter-labs/web3swift&Boilertalk/Web3.swift&MercuryProtocol/web3.swift&bankex/web3swift). 
+[We are keep growing](https://star-history.t9t.io/#matter-labs/web3swift&Boilertalk/Web3.swift&MercuryProtocol/web3.swift&bankex/web3swift&argentlabs/web3.swift). 
 Thank you for your support!
 
 ![stars chart](https://i.vas3k.club/40f2e61ec9f83c7b2ac3bfebd3e8c96ed9d80cdc11731689bf4eea057b1f4e2a.jpg)
