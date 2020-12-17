@@ -32,7 +32,7 @@ Thank you for your support!
         - ✅ Formatting to and from Ethereum Units
         - ✅ Comprehensive Unit and Integration Test Coverage
 
-1. [Web3 (0.4.1)](https://github.com/Boilertalk/Web3.swift)
+1. [Boilertalk/Web3.swift](https://github.com/Boilertalk/Web3.swift)
    - __Web3 library for Swift. Sign transactions and interact with Smart Contracts in the Ethereum Network.__
    - `pod 'Web3', '~> 0.4.1'`
    - Ethereum Web3 Swift library implementation (the latest commit was on 1 Sep 2018) with the following unrealized features:
