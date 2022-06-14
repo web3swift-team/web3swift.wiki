@@ -1,4 +1,4 @@
-If you are using this library in your project, please [add one](https://github.com/skywinder/web3swift/wiki/Projects-that-are-using-web3swift/_edit) down bellow.
+If you are using this library in your project, please [add one](https://github.com/skywinder/web3swift/wiki/Our-Costumers/_edit) down bellow.
 
 * [MyEtherWallet/MEWconnect-iOS](https://github.com/MyEtherWallet/MEWconnect-iOS)
 * [Peepeth iOS client](https://github.com/matterinc/PeepethClient)
@@ -16,4 +16,4 @@ If you are using this library in your project, please [add one](https://github.c
 * [Alice Wallet](https://github.com/alicedapp/AliceX)
 * [web3-react-native](https://github.com/cawfree/web3-react-native)
 * [ProLabArt](https://prolabart.com)
-* And the most valuable for us, [Your awesome iOS app](https://github.com/skywinder/web3swift/wiki/Projects-that-are-using-web3swift/_edit). :wink:
+* And the most valuable for us, [Your awesome iOS app](https://github.com/skywinder/web3swift/wiki/Our-Costumers/_edit). :wink:
