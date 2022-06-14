@@ -18,4 +18,4 @@ If you are using this library in your project, please [add a link](https://githu
 * [Alice Wallet](https://github.com/alicedapp/AliceX)
 * [web3-react-native](https://github.com/cawfree/web3-react-native)
 * [ProLabArt](https://prolabart.com)
-* Your app are very welcome to be here too, please feel free to [add one](https://github.com/skywinder/web3swift/wiki/Projects-that-are-using-web3swift/_edit), even if you're just playing. :wink
+* Your app are very welcome to be here too, please feel free to [add one](https://github.com/skywinder/web3swift/wiki/Projects-that-are-using-web3swift/_edit), even if you're just playing. :wink:
