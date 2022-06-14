@@ -18,6 +18,4 @@ If you are using this library in your project, please [add a link](https://githu
 * [Alice Wallet](https://github.com/alicedapp/AliceX)
 * [web3-react-native](https://github.com/cawfree/web3-react-native)
 * [ProLabArt](https://prolabart.com)
-<!-- Add your project below -->
-<!-- * [Project Name](link to projext) -->
 * Your app are very welcome to be here too, please feel free to add one, even if you're just playing. :wink
