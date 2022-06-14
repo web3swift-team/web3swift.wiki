@@ -1,6 +1,4 @@
-## Projects that are using web3swift
-
-If you are using this library in your project, please [add a link](https://github.com/skywinder/web3swift/edit/develop/README.md) to this repo.
+If you are using this library in your project, please [add one](https://github.com/skywinder/web3swift/wiki/Projects-that-are-using-web3swift/_edit) down bellow.
 
 * [MyEtherWallet/MEWconnect-iOS](https://github.com/MyEtherWallet/MEWconnect-iOS)
 * [Peepeth iOS client](https://github.com/matterinc/PeepethClient)
