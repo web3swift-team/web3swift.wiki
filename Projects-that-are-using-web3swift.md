@@ -1,5 +1,23 @@
-### This list was moved to [README](https://github.com/matter-labs/web3swift#projects-that-using-web3swift)
+## Projects that are using web3swift
 
-If you are using `web3swift` in your app or know of an app that uses it, please add it to this list. It would be much appreciated! 👍 
+If you are using this library in your project, please [add a link](https://github.com/skywinder/web3swift/edit/develop/README.md) to this repo.
 
-If you are using this library in your project, please [create PR with your project!](https://github.com/matter-labs/web3swift/edit/develop/README.md) to this repo.
+* [MyEtherWallet/MEWconnect-iOS](https://github.com/MyEtherWallet/MEWconnect-iOS)
+* [Peepeth iOS client](https://github.com/matterinc/PeepethClient)
+* [Ethereum & ERC20Tokens Wallet](https://itunes.apple.com/us/app/ethereum-erc20tokens-wallet/id1386738877?ls=1&mt=8)
+* [Pay-iOS](https://github.com/BANKEX/Pay-iOS)
+* [GeoChain](https://github.com/awallish/GeoChain)
+* [NewHorizonLabs/TRX-Wallet](https://github.com/NewHorizonLabs/TRX-Wallet)
+* [SteadyAction/EtherWalletKit](https://github.com/SteadyAction/EtherWalletKit)
+* [UP Wallet/loopr-ios](https://github.com/Loopring/loopr-ios)
+* [MyENS Wallet](https://github.com/barrasso/enswallet)
+* [LoanStar](https://github.com/barrasso/loan-star)
+* [AlphaWallet](https://github.com/AlphaWallet/alpha-wallet-ios)
+* [Follow_iOS](https://github.com/FollowInc/Follow_iOS)
+* [Biomedical Data Sharing dApp - Geolocation](https://github.com/HD2i/Geolocation-iOS)
+* [Alice Wallet](https://github.com/alicedapp/AliceX)
+* [web3-react-native](https://github.com/cawfree/web3-react-native)
+* [ProLabArt](https://prolabart.com)
+<!-- Add your project below -->
+<!-- * [Project Name](link to projext) -->
+* Your app are very welcome to be here too, please feel free to add one, even if you're just playing. :wink
