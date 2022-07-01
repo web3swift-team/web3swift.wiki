@@ -5,7 +5,7 @@ There are several alternative open-source projects in the web3 & swift field. Bu
 [We are keep growing](https://star-history.t9t.io/#matter-labs/web3swift&Boilertalk/Web3.swift&MercuryProtocol/web3.swift&bankex/web3swift&argentlabs/web3.swift). 
 Thank you for your support!
 
-<iframe style="width:100%;height:auto;min-width:600px;min-height:400px;" src="https://star-history.com/embed?secret=Z2hwX1doWmZManBPOHlqU2VDTWR3T1dNUk5qdmtWT0h5MzNFTkE1dg==#matter-labs/web3swift&Boilertalk/Web3.swift&MercuryProtocol/web3.swift&argentlabs/web3.swift&skywinder/web3swift&Date" frameBorder="0"></iframe>
+[![Star History Chart](https://api.star-history.com/svg?repos=matter-labs/web3swift,Boilertalk/Web3.swift,MercuryProtocol/web3.swift,argentlabs/web3.swift,skywinder/web3swift&type=Date)](https://star-history.com/#matter-labs/web3swift&Boilertalk/Web3.swift&MercuryProtocol/web3.swift&argentlabs/web3.swift&skywinder/web3swift&Date)
 
 1. 🚀 [web3swift (2.1.6)](https://github.com/matter-labs/web3swift) - **current repo 🚀**
    - __Web3 implementation in vanilla Swift for iOS ans macOS__
