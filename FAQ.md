@@ -430,8 +430,9 @@ or you can Directly pass your block Number as it is BigUInt
 ```
 
 The response You will get :
-
-`Optional(web3swift.Block(number: 8329255, hash: 32 bytes, parentHash: 32 bytes, nonce: Optional(8 bytes), sha3Uncles: 32 bytes, logsBloom: Optional(web3swift.EthereumBloomFilter(bytes: 256 bytes)), transactionsRoot: 32 bytes, stateRoot: 32 bytes, receiptsRoot: 32 bytes, miner: Optional(0x0000000000000000000000000000000000000000), difficulty: 54, totalDifficulty: 240834883, extraData: 97 bytes, size: 791, gasLimit: 84000000, gasUsed: 21000, timestamp: 2020-12-23 06:56:29 +0000, transactions: [web3swift.TransactionInBlock.transaction(Transaction Nonce: 12 Gas price: 250000000 Gas limit: 51993 To: 0x30f0bc2b30A36814C1C96aff8Ac221762c739E43 Value: 99987001750000000 Data: v: 28 r: 88414629294957954135223318033644220767680734761987916978592294065679295027734 s: 34433966693919024161425876030718683640418465163901476606695063733879920573501 Intrinsic chainID: nil Infered chainID: nil sender: Optional("0x77c95e25b937b83135e0E5b91fF9E1f957Ffcf01") hash: Optional(32 bytes))], uncles: [])) is transaction detail with Block number if you are the creator of block`
+```
+Optional(web3swift.Block(number: 8329255, hash: 32 bytes, parentHash: 32 bytes, nonce: Optional(8 bytes), sha3Uncles: 32 bytes, logsBloom: Optional(web3swift.EthereumBloomFilter(bytes: 256 bytes)), transactionsRoot: 32 bytes, stateRoot: 32 bytes, receiptsRoot: 32 bytes, miner: Optional(0x0000000000000000000000000000000000000000), difficulty: 54, totalDifficulty: 240834883, extraData: 97 bytes, size: 791, gasLimit: 84000000, gasUsed: 21000, timestamp: 2020-12-23 06:56:29 +0000, transactions: [web3swift.TransactionInBlock.transaction(Transaction Nonce: 12 Gas price: 250000000 Gas limit: 51993 To: 0x30f0bc2b30A36814C1C96aff8Ac221762c739E43 Value: 99987001750000000 Data: v: 28 r: 88414629294957954135223318033644220767680734761987916978592294065679295027734 s: 34433966693919024161425876030718683640418465163901476606695063733879920573501 Intrinsic chainID: nil Infered chainID: nil sender: Optional("0x77c95e25b937b83135e0E5b91fF9E1f957Ffcf01") hash: Optional(32 bytes))], uncles: [])) is transaction detail with Block number if you are the creator of block
+```
 
 it has most of the details
 
@@ -445,3 +446,387 @@ Gas price: 250000000 Gas limit: 51993
 
 [TODO - Answer @jesuasir007]
 source: https://github.com/skywinder/web3swift/issues/370
+
+### Question #15: BEP20 Contract
+How to interact with smart contract method for BEP20 token.
+When I try to access contract for https://api-testnet.bscscan.com/api?module=contract&action=getabi&address=0xc6E070BCb7823E483164bB41D2297DCd8b1FAb25&apikey=
+
+```
+guard let contract = web3.contract(contractAbi, at: EthereumAddress("0xc6E070BCb7823E483164bB41D2297DCd8b1FAb25"), abiVersion: 2) else {
+return
+}
+```
+
+ ### ANSWER:
+You have to set a custom endpoint `(Networks.Custom(networkID: BigUInt(networkID)` and provide a BSC settings there.
+
+P.S. If you are interested in grants:
+You can make a PR with default parameters for BSC
+since there is lack of documentation for this method: write documentation on how to do this. |I'll make a bounty for this.
+
+[TODO - Answer @RajKumar7777]
+source: https:github.com/skywinder/web3swift/issues/361
+
+
+### Question #16: BEP20 Contract
+I have done this `(Networks.Custom(networkID: BigUInt(networkID)`it works as expected.
+I can able to send the transaction for BSC and BEP20 Tokens successfully. But Interacting with smart contract method is not working for BEP20 Tokens..It supports only ERC Token. Please check on this.
+
+ ### ANSWER:
+I'd be more than happy to merge a PR adding this feature, it seems like it would be useful for sure.
+
+[TODO - Answer @RajKumar7777]
+source: https:github.com/skywinder/web3swift/issues/361
+
+### Question #17: Can we use this for Tron (Trx) chain? Suggest one.
+
+ ### ANSWER:
+There is no such feature yet. If it's EVM compatible, you can add it as custom network.
+
+[TODO - Answer @akhilccrb]
+source: https:github.com/skywinder/web3swift/issues/350
+
+### Question #18: BEP20
+This library work with BEP20 contract?
+
+ ### ANSWER:
+Looks like it's the same as Ethereum. You just have to change RPC there is no support binance chain.
+P.S. Feel free to add missing functionality to the library and I will issue a bounty for this improvement.
+
+[TODO - Answer @DorenBoust]
+source: https://github.com/skywinder/web3swift/issues/343
+
+### Question #19: Dapp Browser
+Am integrating a Dapp browser into my ETH wallet following your documentation. I just downloaded your example project web3swiftBrowser and tried to work with.Only https://app.compound.finance this link is connecting and working. I want to connect my wallet to https://uniswap.org.
+When I open "https://app.compound.finance", demo can auto connect wallet. But when I open "https://app.uniswap.org/#/swap", demo cannot auto connect wallet. Check with alpha wallet app when you open "https://app.uniswap.org/#/swap" it will auto connect wallet.
+
+ ### ANSWER: 
+This is low level library. This question is not related to this functionality.
+
+[TODO - Answer @RajKumar7777]
+source: https://github.com/skywinder/web3swift/issues/303
+
+### Question #20: Dapps metamask Issue
+Hi am integrating Dapp browser to my app following the example provided by you. Am trying to load the link: https://portal.openalexa.io/auth in webview.
+When I try to connect it shows the error as please provide connection permission window.ethereum.enable is not a function.
+Please check the attached image.
+![](https://i.imgur.com/EPgrw3g.png)
+
+ ### ANSWER:
+Can you check log messages in console please?
+
+[TODO - Answer @RajKumar7777]
+source: https://github.com/skywinder/web3swift/issues/302
+
+### Question #21: How to use Web3.Utils.formatToEthereumUnits() to parse a BigUint?
+If I get a token's decimal, and a BigUInt balance, how to format it to a string?
+
+ ### ANSWER:
+You can use your own unit using web3Units:
+
+Create Your Unit
+`let myUnit = Web3Units(rawValue: your deciamal Unit)`
+
+Fetch balance with web3 instance and your address
+`let balance = try? wInstance.eth.getBalance(address: yourEthAddress)`
+
+Convert balance in to string
+`let balanceString = Web3.Utils.formatToEthereumUnits(balance ?? "0", toUnits: myUnit, decimals: 4)`
+
+[TODO - Answer @AlleniCode]
+source: https://github.com/skywinder/web3swift/issues/294
+
+### Question #22: Failed to fetch gas estimate
+My code:
+
+```
+let keystore = try! EthereumKeystoreV3(privateKey: "MyPrivateKey", password: "MyPassword")!
+let name = "New Wallet"
+let keyData = try! JSONEncoder().encode(keystore.keystoreParams)
+let address = keystore.addresses!.first!.address
+let wallet = Wallet(address: address, data: keyData, name: name, isHD: false)
+
+let web3 = Web3.InfuraMainnetWeb3(accessToken: "fdde8c95e4704489aac3c8b014871980")
+let contractAdddress = EthereumAddress("0x7a9E457991352F8feFB90AB1ce7488DF7cDa6ed5")
+let keystoreManager = KeystoreManager([EthereumKeystoreV3(wallet.data)!])
+web3.addKeystoreManager(keystoreManager)
+
+let amount = "1.0"
+var options = TransactionOptions.defaultOptions
+options.value = Web3.Utils.parseToBigUInt(amount, units: .eth)
+options.from = EthereumAddress(wallet.address)
+options.gasPrice = . automatic
+options.gasLimit = .automatic
+
+let contract = web3.contract("MyABI", at: contractAdddress, abiVersion: 2)
+let parameters = [EthereumAddress("0x000000000000000000000000000000000000000E"), Web3.Utils.parseToBigUInt(amount, units: .eth)] as [AnyObject]
+let transaction = contract?.write("deposit",
+                                               parameters: parameters,
+                                               extraData: Data(),
+                                               transactionOptions: options)
+
+let result  = try transaction?.send(password: "MyPassword", transactionOptions: options)
+```
+In 'Web3+MutatingTransaction.swift' file, line 102, printing description of results:
+expression produced error: error: /var/folders/z0/89zqhrn56hn16zv5y_h4vhlr0000gn/T/expr5-4bebed..swift:1:102: error: 'BigUInt' is not a member type of 'BigInt'
+Swift._DebuggerSupport.stringForPrintObject(Swift.UnsafePointer<Swift.Array<PromiseKit.Result<BigInt.BigUInt>>>(bitPattern: 0x110307d20)!.pointee)
+
+ ### ANSWER:
+This is typically an issue with your "parameters". If "0x000000000000000000000000000000000000000E" is an address it needs to be EthereumAddress(whateverAddress). You're putting the value of the transaction and the value of the parameters as the same. Most likely you want one or the other? Or you wrote a bad sc. You can always get the msg.value in the contract, so why are you passing the value in?
+
+[TODO - Answer @AlleniCode]
+source: https://github.com/skywinder/web3swift/issues/292
+
+### Question #23: Set ChainID?
+So when I call the chainID in python I get 1111 however, when I call chain ID in swift I get 32414... Can I set the chainID? or am I doing something wrong? I'm running a private chain.
+
+ ### ANSWER:
+I got it to work by setting the chainID after building the transaction but before sending.
+
+[TODO - Answer @dangell7]
+source: https://github.com/skywinder/web3swift/issues/280
+
+### Question #24: Still Maintained?
+I wanted to gather some info on the repo. I use it in a few POCs that are likely making their way to funding.
+Is this repo maintained? Will this repo continue into 2.0? Do you need help?
+
+ ### ANSWER:
+Yes, this repo is supported, although it is not a priority for our team.
+We would be very grateful for your help in maintaining it. If you're willing to help, we can even reward GitCoin for features and updates to web3swift.
+You can found more information about this here: https://gitcoin.co/grants/358/web3swift
+
+[TODO - Answer @dangell7]
+source: https://github.com/skywinder/web3swift/issues/271
+
+### Question #25: How to add eth_getLogs?
+How to add `eth_getLogs`?
+
+ ### ANSWER:
+Please have a look at this example:
+https://github.com/matter-labs/web3swift/blob/e36e767eb2de26decb0c157aeef2d023a1175076/Sources/web3swift/Web3/Web3%2BEventParser.swift#L254
+If it doesn't help, please provide more details about your case.
+
+[TODO - Answer @PeterCore]
+source: https://github.com/skywinder/web3swift/issues/270
+
+### Question #26: encodeFunctionCall
+I'm trying to replicate some code made on Ionic, which uses web3.js.
+At a certain point, it calls web3.eth.abi.encodeFunctionCall but as far as I've looked throught the library it doesn't contain any similar feature.
+Here's the snippet I'm trying to mirror:
+```
+const transaction = Object.assign({}, config_1.config.basicTransaction);
+    transaction.gasLimit = 600000;
+    const publicKeyCallData = web3.eth.abi.encodeFunctionCall(config_1.config.contractsAbi.registry.addKey, [publicKey]);
+    transaction.data = web3.eth.abi.encodeFunctionCall(config_1.config.contractsAbi.manager.identity, [publicKeyCallData]);
+    transaction.to = config_1.config.manager;
+    return transaction;
+
+```
+So far I have this, trying to replicate the first encodeFunctionCall:
+```
+ let walletAddress = EthereumAddress(walletAddress)! // Your wallet address
+        let contractMethod = "addKey" // Contract method you want to write
+        let contractABI = """
+<JSON with ABI>
+"""
+        let contractAddress = EthereumAddress("<Address>")!
+        let abiVersion = 2 // Contract ABI version
+        let parameters : [AnyObject] = [publicKey.toHexString() as AnyObject] // Parameters for contract method
+        let extraData: Data = Data() // Extra data for contract method
+        let contract = w3.contract(contractABI, at: contractAddress, abiVersion: abiVersion)!
+        var options = TransactionOptions.defaultOptions
+        options.from = walletAddress
+        options.gasPrice = .manual(BigUInt(0))
+        options.gasLimit = .manual(BigUInt(600000))
+        let tx = contract.method(contractMethod, parameters: parameters, extraData: extraData, transactionOptions: options)
+        
+if let ethTransaction = try? tx?.assemble(), let hashSignature = ethTransaction.encode(forSignature: true, chainID: nil)?.toHexString(){
+            print(hashSignature)
+            return hashSignature
+        }else {
+            throw Error.pubKeyData
+        }
+```
+I've tried to use assemble and encode the transaction trying to replicate encodeFunctionCall, which then I need to add as parameter to the second method, but this fails with "Failed to fetch gas estimate" and I'm clueless wether this is an issue with how I coded that function or with the Ionic - Swift translation I'm developing.
+Can you elaborate on how to use web3.eth.abi.encodeFunctionCall on this library or if it's not supported at all?
+
+ ### ANSWER:
+Hello. Now you can use this function:
+https://github.com/matter-labs/web3swift/blob/e36e767eb2de26decb0c157aeef2d023a1175076/Sources/web3swift/EthereumABI/ABIEncoding.swift#L136
+
+[TODO - Answer @rextremotabaresDtt]
+source: https://github.com/skywinder/web3swift/issues/269
+
+### Question #27: Send ETH to contract address
+I need to send ETH to contract address..But am getting issue as failed to fetch gas estimate.
+
+My code:
+ let walletAddress = keystoreManager.addresses![0]
+            
+    let contractABI = Web3Utils.erc20ABI // Contract ABI
+    let contractAddressVal = EthereumAddress(contractAddress)!
+    let abiVersion = 2 // Contract ABI version
+    let contract = web3Main.contract(contractABI, at: contractAddressVal, abiVersion: abiVersion)!
+    let amount = Web3.Utils.parseToBigUInt(value, units: .eth)
+    var options = TransactionOptions.defaultOptions
+    options.value = amount
+    options.from = walletAddress
+    options.gasPrice = .manual(BigUInt("10000000000"))
+    options.gasLimit = .manual(BigUInt("70000"))
+    
+    let tx = contract.write()!
+      
+    do {
+        let transaction = try tx.send(password: "", transactionOptions: options)
+        print("output", transaction)
+    } catch(let err) {
+      print("err", err)
+    }
+
+ ### ANSWER:
+Hi Please check below code
+
+Convert receiver address into Ethereum string
+
+                `let toaddress = EthereumAddress(self.receiverAddressString ?? "")`
+Create web3 options
+
+                `var sendTransactionIntermediateOptions = Web3Options.defaultOptions()`
+Convert amount into BIGINT
+
+                `let amountDouble = BigInt((Double(sendigTokenCount) ?? 1.0)*pow(10, 18))`
+                `print("Total amount in double value : ", amountDouble)`
+Convert amount in BigUInt
+
+                `let amount = BigUInt.init(amountDouble)`
+get gas price
+let estimateGasPrice = try wInstance.eth.getGasPrice() guard let contractString = self.contractAddressString else { print("Unable to get contract address") return }
+
+Create your contract address as EthereumAddress
+
+               `let contractAddress = EthereumAddress(contractString)
+                guard let eGasReult = self.estimatedGasResult else {
+                    print("Unable to find gas")
+                    return
+                }`
+Get nonce
+
+                print("estimated gas : ", eGasReult)
+                let fee = estimateGasPrice * eGasReult
+                print("Is the Transaction fees ", fee)
+                 adding
+                 - sender address
+                 - Gas Result
+                 - Gas price
+                 - amount
+                 
+
+                `sendTransactionIntermediateOptions.from = senderEthAddress`
+                `sendTransactionIntermediateOptions.gasLimit = eGasReult`
+                `sendTransactionIntermediateOptions.gasPrice = estimateGasPrice`
+Strat your Transaction with contract
+
+                `var tokenTransactionIntermediate: TransactionIntermediate!`
+tokenTransactionIntermediate = try wInstance.contract(Web3.Utils.yourABIString, at: contractAddress).method("transfer", args: toaddress, amount, options: sendTransactionIntermediateOptions)
+
+[TODO - Answer @rachkumar]
+source: https://github.com/skywinder/web3swift/issues/259
+
+### Question #28: Please tell me where the password is obtained?
+Please tell me where the password is obtained?
+Send Transaction
+Write
+```
+let password = "web3swift"
+let result = try! transaction.send(password: password)
+```
+
+ ### ANSWER:
+It's a hard coded value.
+
+[TODO - Answer @suusofttruongnv]
+source: https://github.com/skywinder/web3swift/issues/255
+
+### Question #29: Send ERC-20 Token error
+```
+let value: String = amountStr
+let walletAddress = EthereumAddress(wallet.address)! // Your wallet address
+let toAddress = EthereumAddress(toAddressStr)!
+let erc20ContractAddress = EthereumAddress("0xaB8Ad2d7f39A54960Be8b71e01276a9E897833eE", ignoreChecksum:true)!
+let contract = self.web3.contract(Web3.Utils.erc20ABI, at: erc20ContractAddress, abiVersion: 2)!
+let amount = Web3.Utils.parseToBigUInt(value, units: .eth)
+var options = TransactionOptions.defaultOptions
+options.value = amount
+options.from = walletAddress
+options.gasPrice = .automatic
+options.gasLimit = .automatic
+let method = "transfer"
+let tx = contract.write(
+method,
+parameters: [toAddress, amount] as [AnyObject],
+extraData: Data(),
+transactionOptions: options)!
+```
+
+```
+let res = try tx.send(password: password, transactionOptions: options)
+            print(res.hash)
+back:
+processingError(desc: "Failed to fetch gas estimate")
+```
+I also get an error when I try to send the token to a different address
+
+let web3 = getWeb3()
+    let walletAddress = EthereumAddress(wallet_token.address)! // Your wallet address
+    let toAddress = EthereumAddress(toAddressString)!
+    let erc20ContractAddress = EthereumAddress(token.address)!
+    let contract = web3.contract( Web3.Utils.erc20ABI, at: erc20ContractAddress, abiVersion: 2)! 
+    let amount = Web3.Utils.parseToBigUInt(value, decimals: token.decimals)
+    var options = TransactionOptions.defaultOptions
+    options.value = amount
+    options.from = walletAddress
+    options.gasPrice = .automatic
+    options.gasLimit = .automatic
+    let method = "transfer"
+    let tx = contract.write(
+        method,
+        parameters: [toAddress, amount] as [AnyObject],
+        extraData: Data(),
+        transactionOptions: options)!
+    
+    do {
+        let result = try tx.send(password: "web3swift")
+        print("\(TAG) result")
+        return result
+    } catch let error {
+        print("\(TAG) error" + error.localizedDescription)
+        throw error
+    }
+    
+It appears an error like this:
+
+PromiseKit: warning: wait() called on main thread!
+error The operation couldn’t be completed. (web3swift.Web3Error error 2.)
+
+Please help me, what do I have to do to fix it, and send my ERC token smoothly?
+
+ ###ANSWER:
+Change:
+`options.value = Web3.Utils.parseToBigUInt("0", decimals: token.decimals)`
+
+[TODO - Answer @CYC666]
+source: https://github.com/skywinder/web3swift/issues/251
+
+### Question #30: How to get public key After generating a wallet?
+How to get public key After generating a wallet?
+
+ ###ANSWER:
+If you saved your data in KeystoreManager, try this
+```
+let privateKey = try! keystoreManager.UNSAFE_getPrivateKeyData(password: password, account: ethereumAddress)
+let publicKey = Web3.Utils.privateToPublic(privateKey, compressed: false)!
+```
+
+[TODO - Answer @amirhossein7]
+source: https://github.com/skywinder/web3swift/issues/233
+
