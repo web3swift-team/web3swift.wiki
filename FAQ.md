@@ -379,3 +379,69 @@ I'll have a look what is the simplest way to make it work. Worst case I'll have 
 
 [TODO - Answer @shamatar]
 source: https://github.com/matterinc/web3swift/issues/44
+
+### Question #11: How to get all the tokenids I own in a contract address?
+
+ ### ANSWER: 
+You should use external service for that or ask that for every block in chain.
+
+[TODO - Answer @sunxxg]
+source: https://github.com/skywinder/web3swift/issues/567
+
+### Question #12: How to get my wallet's transaction history list, gas price and token 's detail？ 
+
+Hi all, I m working on a wallet project, and found some problem that I can't handle with web3swift doc. I can get transID after each transaction, but how to get my wallet's transaction history list? Almost every dapp will show gasprice with high, average and slow speed when prepare to send a transaction. Where can I get the gas price? How to get unit price, symbol name and icon for a token? Btw, where do you guys get monetary exchange rate？I 've read all functions in Web3+Eth.swift, looks like there 's no function that satisfied my needs. And I also confused with :* `let block = try! web3.eth.getBlockByNumber(blockNumber, fullTransactions: false) ``let transactionInBlockArr : [TransactionInBlock] = block.transactions let transactionInBlock : TransactionInBlock = transactionInBlockArr.first!` *What exactly mean for block.transactions? Is it transaction records for the block?
+
+ ### ANSWER: 
+You have to cycle through all transactions. Get list of tx hash's. For each Gas price is web3.eth.gasPrice I believe. Exchange rate is your choice, I use kucoin api and update my own database. Token details are called through call transactions.
+
+[TODO - Answer @JJBFC]
+source: https://github.com/skywinder/web3swift/issues/377
+
+### Question #13: How can I get tx hashs with my address and the token address, still not found it. 
+For web3.eth.gasPrice only return one price, so how can I calculate the high speed price and slow speed price? For token details, I need to show the token unit price before transactions even in my homepage, what should I do. If you can show me the code that would be great! I can get tx hash after finishing a transaction. So how can I get tx's hash list when I import a wallet without doing transations which almost every dapp can do?
+
+ ### ANSWER: 
+I do the transaction sync on the server. I use filters and cycle through the blocks. I think there is even a GitHub repo if you search. I went the long way though. Here is the docs for web3 python. [Learn More](https:web3py.readthedocs.io/en/stable/web3.eth.html#filters) Gas Price is just an estimate. Its an arbitrary number. In the beginning there was no high or slow. It was one number and we started just "estimating". There are some calculators out there. You could use python web3 I know they return the prices. Or there's likely another api. And I use the kucoin api for prices. [Learn More](https://github.com/Kucoin/kucoin-python-sdk)
+
+[TODO - Answer @JJBFC]
+source: https://github.com/skywinder/web3swift/issues/377
+
+
+### Question #14: I tried some api from Infura.* `eth_getTransactionCount` *should return the count that my wallet made, but only the count.* `eth_getTransactionByHash` *should return the whole detail for one tx. I tried to combine this two method to get my history list but still not found how to get every hash for my tx. The* `getLogs` *api looks like can show the whole logs with my wallet address, but I don't really know how to set the "fromBlock" and "toBlock".*
+
+ ### ANSWER: 
+Please see [#576](https://github.com/skywinder/web3swift/issues/576) issue. Spoiler: you're too use some external services for both tasks.
+
+[TODO - Answer @JJBFC]
+source: https://github.com/skywinder/web3swift/issues/377
+
+### Question #14: How can I get the hash value in TransactionInBlock?
+TransactionInBlock to hash data or string. How can I convert it? That is I have get the transaction block number ,can I get transaction details by using transaction block?
+
+ ### ANSWER:  
+If the transaction is completed for same blockl
+```
+let blockNumber = BigUInt("yourBlockNumber")
+let ethAdd = EthereumAddress(yourAddress)
+let fullTx = try? wInstance.eth.getBlockByNumber(ethAdd, fullTransactions: true)
+print(fullTx, "is transaction detail with Block number if you are the creator of block")
+or you can Directly pass your block Number as it is BigUInt
+```
+
+The response You will get :
+
+`Optional(web3swift.Block(number: 8329255, hash: 32 bytes, parentHash: 32 bytes, nonce: Optional(8 bytes), sha3Uncles: 32 bytes, logsBloom: Optional(web3swift.EthereumBloomFilter(bytes: 256 bytes)), transactionsRoot: 32 bytes, stateRoot: 32 bytes, receiptsRoot: 32 bytes, miner: Optional(0x0000000000000000000000000000000000000000), difficulty: 54, totalDifficulty: 240834883, extraData: 97 bytes, size: 791, gasLimit: 84000000, gasUsed: 21000, timestamp: 2020-12-23 06:56:29 +0000, transactions: [web3swift.TransactionInBlock.transaction(Transaction Nonce: 12 Gas price: 250000000 Gas limit: 51993 To: 0x30f0bc2b30A36814C1C96aff8Ac221762c739E43 Value: 99987001750000000 Data: v: 28 r: 88414629294957954135223318033644220767680734761987916978592294065679295027734 s: 34433966693919024161425876030718683640418465163901476606695063733879920573501 Intrinsic chainID: nil Infered chainID: nil sender: Optional("0x77c95e25b937b83135e0E5b91fF9E1f957Ffcf01") hash: Optional(32 bytes))], uncles: [])) is transaction detail with Block number if you are the creator of block`
+
+it has most of the details
+
+You can get these detail from transactions:
+```
+Transaction Nonce: 12
+Value: 99987001750000000
+To: 0x30f0bc2b30A36814C1C96aff8Ac221762c739E43
+sender: Optional("0x77c95e25b937b83135e0E5b91fF9E1f957Ffcf01")
+Gas price: 250000000 Gas limit: 51993
+
+[TODO - Answer @jesuasir007]
+source: https://github.com/skywinder/web3swift/issues/370
