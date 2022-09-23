@@ -728,7 +728,7 @@ Get nonce
 Strat your Transaction with contract
 
                 `var tokenTransactionIntermediate: TransactionIntermediate!`
-tokenTransactionIntermediate = try wInstance.contract(Web3.Utils.yourABIString, at: contractAddress).method("transfer", args: toaddress, amount, options: sendTransactionIntermediateOptions)
+`tokenTransactionIntermediate = try wInstance.contract(Web3.Utils.yourABIString, at: contractAddress).method("transfer", args: toaddress, amount, options: sendTransactionIntermediateOptions)`
 
 [TODO - Answer @rachkumar]
 source: https://github.com/skywinder/web3swift/issues/259
@@ -821,7 +821,8 @@ source: https://github.com/skywinder/web3swift/issues/251
 ### Question #31: How to get public key After generating a wallet?
 How to get public key After generating a wallet?
 
- ###ANSWER:
+###ANSWER:
+
 If you saved your data in KeystoreManager, try this
 ```
 let privateKey = try! keystoreManager.UNSAFE_getPrivateKeyData(password: password, account: ethereumAddress)
