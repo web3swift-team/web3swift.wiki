@@ -701,7 +701,7 @@ Convert amount in BigUInt
 
                 `let amount = BigUInt.init(amountDouble)`
 get gas price
-let estimateGasPrice = try wInstance.eth.getGasPrice() guard let contractString = self.contractAddressString else { print("Unable to get contract address") return }
+`let estimateGasPrice = try wInstance.eth.getGasPrice() guard let contractString = self.contractAddressString else { print("Unable to get contract address") return }`
 
 Create your contract address as EthereumAddress
 
