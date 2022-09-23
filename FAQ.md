@@ -443,13 +443,14 @@ Value: 99987001750000000
 To: 0x30f0bc2b30A36814C1C96aff8Ac221762c739E43
 sender: Optional("0x77c95e25b937b83135e0E5b91fF9E1f957Ffcf01")
 Gas price: 250000000 Gas limit: 51993
+```
 
 [TODO - Answer @jesuasir007]
 source: https://github.com/skywinder/web3swift/issues/370
 
 ### Question #16: BEP20 Contract
 How to interact with smart contract method for BEP20 token.
-When I try to access contract for https://api-testnet.bscscan.com/api?module=contract&action=getabi&address=0xc6E070BCb7823E483164bB41D2297DCd8b1FAb25&apikey=
+When I try to access contract for https://api-testnet.bscscan.com/api?`module=contract&action=getabi&address=0xc6E070BCb7823E483164bB41D2297DCd8b1FAb25&apikey=`
 
 ```
 guard let contract = web3.contract(contractAbi, at: EthereumAddress("0xc6E070BCb7823E483164bB41D2297DCd8b1FAb25"), abiVersion: 2) else {
