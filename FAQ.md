@@ -101,7 +101,8 @@ let res = web3.personal.signPersonalMessage(message: msgHash!,
 but what I got was always a Web3ConnectionError. There must not be in the right way I guess. So, any tip to get a usable instance of web3.Personal, and to call the signPersonalMessage method? Thanks :)
 
 By the way, Web3.Utils.signPersonalMessage method is not what I am looking for.
-### Answer: 
+
+#### ANSWER:
 Please do check that you have a keystore attached to the web3 object. If there is no local keystore than the message is sent to the remote node for signing, but Infura nodes do not contain any private keys.
 
 If a problem persists please open an issue [on gitHub repo](https://github.com/matterinc/web3swift/issues).
