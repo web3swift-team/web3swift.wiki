@@ -8,7 +8,7 @@ let contract = web3.contract(contractABI, at EthereumAdress(Rinkeby.address))
 I have no idea why this problem occurs exclusively when I try to build/archive for a real device.
 I'm hopeless about this issue as it goes beyond my knowledge, I'd really appreciate your help (the solutions from StackOverflow that I've tried did not work for me)
 
- ### ANSWER:
+ #### ANSWER:
 This issue has been resolved for the latest versions of web3_swift, since this issue is quite old now
 
 [TODO - Answer @ José Estrella Campaña]
@@ -26,7 +26,7 @@ let web3Rinkeby = Web3.InfuraRinkebyWeb3()
 ```
 but I'm not sure if this is right and how to validate any message as well. Please help.
 
-### Answer :
+#### ANSWER: 
 ```swift
 let web3Rinkeby = Web3.InfuraRinkebyWeb3()
 /// 
@@ -47,7 +47,7 @@ source: https://stackoverflow.com/questions/52455188/sign-any-message-with-the-u
 ### Question #3 Interacting with custom smart contract using web3swift
 I am using the web3swift library and I managed to do some transactions, mostly gets (balanceOf, owner etc). I read the whole readme(documentation), but I am not quite sure, can we use this library to call functions from our custom smart contracts? For example I have store smart contract and I want to call the buy function from it? I saw that we can transfer eth and ERC20 tokens but that is not enough for me. Any help on this?
 
-### ANSWER :
+#### ANSWER:
  Yes, you can call any function on your custom smart contract. Here is an example.
 
 ```swift
@@ -115,7 +115,7 @@ I'm working on a project related to blockchain and need to figure out how raw tr
 
 I have tried matterinc/web3swift but unable to get exact thing.
 
-### Answer:
+#### ANSWER:
 ```swift
     var options = TransactionOptions.defaultOptions
 
@@ -183,7 +183,7 @@ I have also tried the following fix which hasn't worked:
 * Click the ```swift +```
 * ```swift Add $(SRCROOT)``` and set it to recursive
 
-### Answer:
+#### ANSWER:
 
 According to your question - probably you are using another repo. Please, kindly check actual version 0.7.0
 
@@ -243,7 +243,7 @@ How can I use a JSON contract local, for example something like this:
 ```swift
 let jsonString = "[{\"constant\":true,\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":false,\"inputs\":[{\"name\":\"_spender\",\"type\":\"address\"},{\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"name\":\"success\",\"type\":\"bool\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":true,\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":false,\"inputs\":[{\"name\":\"_from\",\"type\":\"address\"},{\"name\":\"_to\",\"type\":\"address\"},{\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"name\":\"success\",\"type\":\"bool\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":true,\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"name\":\"\",\"type\":\"uint8\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":true,\"inputs\":[],\"name\":\"version\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":true,\"inputs\":[{\"name\":\"_owner\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"name\":\"balance\",\"type\":\"uint256\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":true,\"inputs\":[],\"name\":\"symbol\",\"outputs\":[{\"name\":\"\",\"type\":\"string\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":false,\"inputs\":[{\"name\":\"_to\",\"type\":\"address\"},{\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"name\":\"success\",\"type\":\"bool\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":false,\"inputs\":[{\"name\":\"_spender\",\"type\":\"address\"},{\"name\":\"_value\",\"type\":\"uint256\"},{\"name\":\"_extraData\",\"type\":\"bytes\"}],\"name\":\"approveAndCall\",\"outputs\":[{\"name\":\"success\",\"type\":\"bool\"}],\"payable\":false,\"type\":\"function\"},{\"constant\":true,\"inputs\":[{\"name\":\"_owner\",\"type\":\"address\"},{\"name\":\"_spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"name\":\"remaining\",\"type\":\"uint256\"}],\"payable\":false,\"type\":\"function\"},{\"inputs\":[{\"name\":\"_initialAmount\",\"type\":\"uint256\"},{\"name\":\"_tokenName\",\"type\":\"string\"},{\"name\":\"_decimalUnits\",\"type\":\"uint8\"},{\"name\":\"_tokenSymbol\",\"type\":\"string\"}],\"type\":\"constructor\"},{\"payable\":false,\"type\":\"fallback\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"_from\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"_to\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"name\":\"_owner\",\"type\":\"address\"},{\"indexed\":true,\"name\":\"_spender\",\"type\":\"address\"},{\"indexed\":false,\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\"},]"
 ```
-### ANSWER:
+#### ANSWER:
 You can use ```swift it in let contract = Web3.InfuraMainnetWeb3().contract(<abiString: String>, at: <EthereumAddress?>, abiVersion: <Int>)```
 
 Also you should call its needed method: ```swift let transaction = contract.method(<method: String>, parameters: <[AnyObject]>, extraData: <Data>, options: <Web3Options?>)```
@@ -294,7 +294,7 @@ String(data: decryptedPK, encoding: .utf8)
 ```
 However, in web3swift even the length in bytes of decryptedPK is different(82 in web3swift, 73 in Trust).
 
- ### ANSWER:
+ #### ANSWER:
 In web3swift there is no backward conversion from PK to the mnemonic. Also it is theoretically impossible to recover a phrase from a PK.
 
 When the user is creating his keystore you should ask him if he wants to save a passphrase. After seed phrase is converted to some initial entropy the “master key is derived” and the initial entropy is discarded.
@@ -355,7 +355,7 @@ A couple questions:
 Would the user still be able to derive their private key from this mnemonic?
 Also, instead of generating a 24-word mnemonic, is it possible to generate a 12-word mnemonic?
 
-### ANSWER: 
+#### ANSWER: 
 I was able to generate a 12-word mnemonic by changing the following:
 ```swift
         for index in 0..<(concatenatedBits.count / 11) {
@@ -374,7 +374,7 @@ source: https://github.com/matterinc/web3swift/issues/79
 I know it wont be easy because its dependencies do not support Cartharge :(
 but any change?
 
-### ANSWER: 
+#### ANSWER:
 I'll have a look what is the simplest way to make it work. Worst case I'll have to provide a custom repository for libsodium.
 
 [TODO - Answer @shamatar]
@@ -382,7 +382,7 @@ source: https://github.com/matterinc/web3swift/issues/44
 
 ### Question #12: How to get all the tokenids I own in a contract address?
 
- ### ANSWER: 
+#### ANSWER: 
 You should use external service for that or ask that for every block in chain.
 
 [TODO - Answer @sunxxg]
@@ -392,7 +392,7 @@ source: https://github.com/skywinder/web3swift/issues/567
 
 Hi all, I m working on a wallet project, and found some problem that I can't handle with web3swift doc. I can get transID after each transaction, but how to get my wallet's transaction history list? Almost every dapp will show gasprice with high, average and slow speed when prepare to send a transaction. Where can I get the gas price? How to get unit price, symbol name and icon for a token? Btw, where do you guys get monetary exchange rate？I 've read all functions in Web3+Eth.swift, looks like there 's no function that satisfied my needs. And I also confused with :* `let block = try! web3.eth.getBlockByNumber(blockNumber, fullTransactions: false) ``let transactionInBlockArr : [TransactionInBlock] = block.transactions let transactionInBlock : TransactionInBlock = transactionInBlockArr.first!` *What exactly mean for block.transactions? Is it transaction records for the block?
 
- ### ANSWER: 
+ #### ANSWER:
 You have to cycle through all transactions. Get list of tx hash's. For each Gas price is web3.eth.gasPrice I believe. Exchange rate is your choice, I use kucoin api and update my own database. Token details are called through call transactions.
 
 [TODO - Answer @JJBFC]
@@ -401,7 +401,7 @@ source: https://github.com/skywinder/web3swift/issues/377
 ### Question #14: How can I get tx hashs with my address and the token address, still not found it. 
 For web3.eth.gasPrice only return one price, so how can I calculate the high speed price and slow speed price? For token details, I need to show the token unit price before transactions even in my homepage, what should I do. If you can show me the code that would be great! I can get tx hash after finishing a transaction. So how can I get tx's hash list when I import a wallet without doing transations which almost every dapp can do?
 
- ### ANSWER: 
+#### ANSWER:
 I do the transaction sync on the server. I use filters and cycle through the blocks. I think there is even a GitHub repo if you search. I went the long way though. Here is the docs for web3 python. [Learn More](https:web3py.readthedocs.io/en/stable/web3.eth.html#filters) Gas Price is just an estimate. Its an arbitrary number. In the beginning there was no high or slow. It was one number and we started just "estimating". There are some calculators out there. You could use python web3 I know they return the prices. Or there's likely another api. And I use the kucoin api for prices. [Learn More](https://github.com/Kucoin/kucoin-python-sdk)
 
 [TODO - Answer @JJBFC]
@@ -410,7 +410,7 @@ source: https://github.com/skywinder/web3swift/issues/377
 
 ### Question #15: I tried some api from Infura. `eth_getTransactionCount` should return the count that my wallet made, but only the count. `eth_getTransactionByHash` *should return the whole detail for one tx. I tried to combine this two method to get my history list but still not found how to get every hash for my tx. The* `getLogs` *api looks like can show the whole logs with my wallet address, but I don't really know how to set the "fromBlock" and "toBlock".
 
- ### ANSWER: 
+#### ANSWER:
 Please see [#576](https://github.com/skywinder/web3swift/issues/576) issue. Spoiler: you're too use some external services for both tasks.
 
 [TODO - Answer @JJBFC]
@@ -419,7 +419,7 @@ source: https://github.com/skywinder/web3swift/issues/377
 ### Question #16: How can I get the hash value in TransactionInBlock?
 TransactionInBlock to hash data or string. How can I convert it? That is I have get the transaction block number ,can I get transaction details by using transaction block?
 
- ### ANSWER:  
+ #### ANSWER: 
 If the transaction is completed for same blockl
 ```
 let blockNumber = BigUInt("yourBlockNumber")
@@ -458,7 +458,7 @@ return
 }
 ```
 
- ### ANSWER:
+#### ANSWER:
 You have to set a custom endpoint `(Networks.Custom(networkID: BigUInt(networkID)` and provide a BSC settings there.
 
 P.S. If you are interested in grants:
@@ -473,7 +473,7 @@ source: https:github.com/skywinder/web3swift/issues/361
 I have done this `(Networks.Custom(networkID: BigUInt(networkID)`it works as expected.
 I can able to send the transaction for BSC and BEP20 Tokens successfully. But Interacting with smart contract method is not working for BEP20 Tokens..It supports only ERC Token. Please check on this.
 
- ### ANSWER:
+#### ANSWER:
 I'd be more than happy to merge a PR adding this feature, it seems like it would be useful for sure.
 
 [TODO - Answer @RajKumar7777]
@@ -481,7 +481,7 @@ source: https:github.com/skywinder/web3swift/issues/361
 
 ### Question #19: Can we use this for Tron (Trx) chain? Suggest one.
 
- ### ANSWER:
+ #### ANSWER:
 There is no such feature yet. If it's EVM compatible, you can add it as custom network.
 
 [TODO - Answer @akhilccrb]
@@ -490,7 +490,7 @@ source: https:github.com/skywinder/web3swift/issues/350
 ### Question #20: BEP20
 This library work with BEP20 contract?
 
- ### ANSWER:
+#### ANSWER:
 Looks like it's the same as Ethereum. You just have to change RPC there is no support binance chain.
 P.S. Feel free to add missing functionality to the library and I will issue a bounty for this improvement.
 
@@ -501,7 +501,7 @@ source: https://github.com/skywinder/web3swift/issues/343
 Am integrating a Dapp browser into my ETH wallet following your documentation. I just downloaded your example project web3swiftBrowser and tried to work with.Only https://app.compound.finance this link is connecting and working. I want to connect my wallet to https://uniswap.org.
 When I open "https://app.compound.finance", demo can auto connect wallet. But when I open "https://app.uniswap.org/#/swap", demo cannot auto connect wallet. Check with alpha wallet app when you open "https://app.uniswap.org/#/swap" it will auto connect wallet.
 
- ### ANSWER: 
+#### ANSWER:
 This is low level library. This question is not related to this functionality.
 
 [TODO - Answer @RajKumar7777]
@@ -513,7 +513,7 @@ When I try to connect it shows the error as please provide connection permission
 Please check the attached image.
 ![](https://i.imgur.com/EPgrw3g.png)
 
- ### ANSWER:
+#### ANSWER:
 Can you check log messages in console please?
 
 [TODO - Answer @RajKumar7777]
@@ -522,7 +522,7 @@ source: https://github.com/skywinder/web3swift/issues/302
 ### Question #23: How to use Web3.Utils.formatToEthereumUnits() to parse a BigUint?
 If I get a token's decimal, and a BigUInt balance, how to format it to a string?
 
- ### ANSWER:
+#### ANSWER:
 You can use your own unit using web3Units:
 
 Create Your Unit
@@ -572,7 +572,7 @@ In 'Web3+MutatingTransaction.swift' file, line 102, printing description of resu
 expression produced error: error: /var/folders/z0/89zqhrn56hn16zv5y_h4vhlr0000gn/T/expr5-4bebed..swift:1:102: error: 'BigUInt' is not a member type of 'BigInt'
 Swift._DebuggerSupport.stringForPrintObject(Swift.UnsafePointer<Swift.Array<PromiseKit.Result<BigInt.BigUInt>>>(bitPattern: 0x110307d20)!.pointee)
 
- ### ANSWER:
+#### ANSWER:
 This is typically an issue with your "parameters". If "0x000000000000000000000000000000000000000E" is an address it needs to be EthereumAddress(whateverAddress). You're putting the value of the transaction and the value of the parameters as the same. Most likely you want one or the other? Or you wrote a bad sc. You can always get the msg.value in the contract, so why are you passing the value in?
 
 [TODO - Answer @AlleniCode]
@@ -581,7 +581,7 @@ source: https://github.com/skywinder/web3swift/issues/292
 ### Question #25: Set ChainID?
 So when I call the chainID in python I get 1111 however, when I call chain ID in swift I get 32414... Can I set the chainID? or am I doing something wrong? I'm running a private chain.
 
- ### ANSWER:
+#### ANSWER:
 I got it to work by setting the chainID after building the transaction but before sending.
 
 [TODO - Answer @dangell7]
@@ -591,7 +591,7 @@ source: https://github.com/skywinder/web3swift/issues/280
 I wanted to gather some info on the repo. I use it in a few POCs that are likely making their way to funding.
 Is this repo maintained? Will this repo continue into 2.0? Do you need help?
 
- ### ANSWER:
+#### ANSWER:
 Yes, this repo is supported, although it is not a priority for our team.
 We would be very grateful for your help in maintaining it. If you're willing to help, we can even reward GitCoin for features and updates to web3swift.
 You can found more information about this here: https://gitcoin.co/grants/358/web3swift
@@ -602,7 +602,7 @@ source: https://github.com/skywinder/web3swift/issues/271
 ### Question #27: How to add eth_getLogs?
 How to add `eth_getLogs`?
 
- ### ANSWER:
+ #### ANSWER:
 Please have a look at this example:
 https://github.com/matter-labs/web3swift/blob/e36e767eb2de26decb0c157aeef2d023a1175076/Sources/web3swift/Web3/Web3%2BEventParser.swift#L254
 If it doesn't help, please provide more details about your case.
@@ -651,7 +651,7 @@ if let ethTransaction = try? tx?.assemble(), let hashSignature = ethTransaction.
 I've tried to use assemble and encode the transaction trying to replicate encodeFunctionCall, which then I need to add as parameter to the second method, but this fails with "Failed to fetch gas estimate" and I'm clueless wether this is an issue with how I coded that function or with the Ionic - Swift translation I'm developing.
 Can you elaborate on how to use web3.eth.abi.encodeFunctionCall on this library or if it's not supported at all?
 
- ### ANSWER:
+#### ANSWER:
 Hello. Now you can use this function:
 https://github.com/matter-labs/web3swift/blob/e36e767eb2de26decb0c157aeef2d023a1175076/Sources/web3swift/EthereumABI/ABIEncoding.swift#L136
 
@@ -684,7 +684,7 @@ My code:
       print("err", err)
     }
 
- ### ANSWER:
+#### ANSWER:
 Hi Please check below code
 
 Convert receiver address into Ethereum string
@@ -742,7 +742,7 @@ let password = "web3swift"
 let result = try! transaction.send(password: password)
 ```
 
- ### ANSWER:
+#### ANSWER:
 It's a hard coded value.
 
 [TODO - Answer @suusofttruongnv]
@@ -811,7 +811,7 @@ error The operation couldn’t be completed. (web3swift.Web3Error error 2.)
 
 Please help me, what do I have to do to fix it, and send my ERC token smoothly?
 
- ### ANSWER:
+#### ANSWER:
 Change:
 `options.value = Web3.Utils.parseToBigUInt("0", decimals: token.decimals)`
 
@@ -821,7 +821,7 @@ source: https://github.com/skywinder/web3swift/issues/251
 ### Question #32: How to get public key After generating a wallet?
 How to get public key After generating a wallet?
 
-### ANSWER:
+#### ANSWER:
 
 If you saved your data in KeystoreManager, try this
 ```
@@ -835,7 +835,7 @@ source: https://github.com/skywinder/web3swift/issues/233
 ### Question #33: How to know when another person send eth for me?
 I try to send ETH in Ropsten. I connect to WebSockets follow document and I don't know how to get amount ETH another person send for me? Can you help me? I need example.
 
-### ANSWER:
+#### ANSWER:
 Please, have a look at documentation in this section:
 https://github.com/matter-labs/web3swift/blob/master/Documentation/Usage.md#create-a-new-subscription-over-particular-events
 
@@ -848,7 +848,7 @@ source: https://github.com/skywinder/web3swift/issues/215
 ### Question #34: Encrypt Decrypt using generated EC Key Pair
 Is there any function here to encrypt and decrypt using the generated key pair using this library?
 
-### ANSWER:
+#### ANSWER:
 Please, have a look for tests for examples:
 https://github.com/matter-labs/web3swift/blob/df45360ac4c9741cf43a0828bdbb296d374acf0f/Carthage/Checkouts/CryptoSwift/Tests/CryptoSwiftTests/ExtensionsTest.swift#L74
 
@@ -859,7 +859,7 @@ source: https://github.com/skywinder/web3swift/issues/211
 I want to run "example" app, but I faild to move "web3swiftExample" described in "https://github.com/matter-labs/web3swift#example-project"
 If it is not possible, can I get any simple example of web3swift.
 
-### ANSWER:
+#### ANSWER:
 You can run it from Exmaple folder.
 
 [TODO - Answer @surida]
@@ -868,7 +868,7 @@ source: https://github.com/skywinder/web3swift/issues/194
 ### Question #36: Is there any function to calculate minimum amount needed to perform ethereum transaction?
 I wanted to know is there any function in web3swift to validate minimum amount required to make transaction?
 
-### ANSWER:
+#### ANSWER:
 Think you need estimateGas function. It estimates a minimal amount of gas required to run a transaction. To do it the Ethereum node tries to run it and counts how much gas it consumes for computations. Setting the transaction gas limit lower than the estimate will most likely result in a failing transaction.
 Usage example:
 ```
@@ -936,7 +936,7 @@ A couple questions:
 Would the user still be able to derive their private key from this mnemonic?
 Also, instead of generating a 24-word mnemonic, is it possible to generate a 12-word mnemonic?
 
-### ANSWER:
+#### ANSWER:
 I was able to generate a 12-word mnemonic by changing the following:
      ```
 ```
@@ -956,7 +956,7 @@ source: https://github.com/skywinder/web3swift/issues/79
 ### Question #38: How to signed Transaction
 Facing problem how to sign Transaction and get token then sent to server.
 
- ### ANSWER:
+#### ANSWER:
 `// transactionSign`
 `func transactionSign(nonce :String,gasPrice :String,gasLimit :String,toAddress :String,value :String,privateKeyData :Data,chainID :String,templateData :Data) -> Data {`
 ```
@@ -985,7 +985,7 @@ source: https://github.com/skywinder/web3swift/issues/61
 Create two transaction in a short time,will cause replacement error due to same nonce,so how to create
 custom nonce transcation?
 
-### ANSWER
+#### ANSWER:
 Right now you have to assemble a transactions manually or by help of transaction intermediate and then set the nonce.
 ```
  guard case .success(let tx) = transactionIntermediate.assemble(options: someOptions, onBlock: "pending") // may fail, that would mean that gas estimation failed, for example
@@ -1000,7 +1000,7 @@ source: https://github.com/skywinder/web3swift/issues/37
 ### Question #40: New account
 Can have an example of creating a new account？
 
-### ANSWER
+#### ANSWER:
 Here is "How to create account" example in readme: https://github.com/matterinc/web3swift#create-account
 
 Here's an example for a password protected keystore called `EthereumKeystoreV3` ... you'll need to sort out the optionals and preferably remove the `fatalError` calls.
@@ -1037,7 +1037,7 @@ source: https://github.com/skywinder/web3swift/issues/29
 I want to check the transactions is in pending，is there any functions to get pending transactions list likes python supportted https://web3py.readthedocs.io/en/stable/web3.txpool.html
 or is there any way to check the tx_hash is in pending?
 
-### ANSWER
+#### ANSWER:
 Monitoring of transaction satus could be useful feature.
 Probably we can do a convenience method like:
 ```
@@ -1060,7 +1060,7 @@ For example `web3.eth.getGasPricePromise().then { ???? }`
 
 Whatever I do with what comes from autocomplete gives a build-time error.
 
-### ANSWER
+#### ANSWER:
 There is a good example in code
 ```
 self.assemblePromise(options: options, onBlock: onBlock).then(on: queue) { transaction throws -> Promise<TransactionSendingResult> in
@@ -1083,7 +1083,7 @@ source: https://github.com/skywinder/web3swift/issues/23
 ### Question #43: When can I use ERC721？
 When can I use ERC721？
 
-### ANSWER
+#### ANSWER:
 ERC20 support is already implemented. we are currently working on support of erc721 as well.
 
 [TODO - Answer @coderybxuu]
@@ -1092,7 +1092,7 @@ source: https://github.com/skywinder/web3swift/issues/20
 ### Question #44: How to listen the contract event?
 I don't know where the event listener.
 
-### ANSWER
+#### ANSWER:
 Me(@skywinder) and Alex (@shamatar) as main maintainers are moving our development to the new repo ➡️ https://github.com/matterinc/web3swift 
 
 [TODO - Answer @BlueFlicker]
@@ -1101,7 +1101,7 @@ source: https://github.com/skywinder/web3swift/issues/18
 ### Question #45: How to import wallet by keystore and password?
 I want to import wallet by keystore and password. what should I do?
 
-### ANSWER
+#### ANSWER:
 If you want to export the private key - just use the
 `public func UNSAFE_getPrivateKeyData(password: String, account: EthereumAddress) throws -> Data`
 Otherwise if you follow the normal workflow for sending ETH, tokens or interacting with a smart-contract you can use an encrypted keystore and only supply a password to decrypt it when sending a transaction.
@@ -1121,7 +1121,7 @@ let's say i've an function in my Smart Contract:
 ```
 How do i call this SC and send ethers to it & pass parameters and get the return value?
 
-### ANSWER
+#### ANSWER:
 Please, check our new documentation, here is well explained how to use library: https://github.com/matterinc/web3swift/blob/develop/Documentation/Usage.md
 
 [TODO - Answer @ungaro]
@@ -1133,7 +1133,7 @@ I have fetched transactions list from etherscan.io API. I need to decode input d
 for example, the following input data
 `0xa9059cbb000000000000000000000000066a46470fd976e89303f501b704f73016da101e0000000000000000000000000000000000000000000000000de0b6b3a7640000`
 
-### ANSWER
+#### ANSWER:
 Please refer to the `web3swift_contractV2_Tests` in the source code, it has two examples of how to decode the input data. Those examples are for ERC20 input data actually.
 
 [TODO - Answer @runryan]
@@ -1151,7 +1151,7 @@ let's say i've an function in my Smart Contract:
 ```
 How do i call this SC and send ethers to it & pass parameters and get the return value?
 
-### ANSWER
+#### ANSWER:
 First of all you should understand that if the function is mutating (like one above) you are not guaranteed that a return value will in fact be the same when you check for it and when transaction executes.
 
 how to get a return value:
