@@ -1200,3 +1200,94 @@ You can even copy-paste this function outside of any class/struct to make it acc
 I'll post updates here as PR will be opened and merged.
 
 Looks like you'll have to wait until this fix is released as `eip712encode` function is not public.
+
+[TODO - Answer @OnChainArt]
+source: https://github.com/skywinder/web3swift/issues/617
+
+### Question #50: How can we deploy smart contract using webe3swift?
+
+In web3java, i can deploy a smart contract by following the methods
+
+Create .bin and .abi files from solidity file using solcjs library.
+Create java file using .abi and .bin files.
+Java file contains `deploy()` method to deploy a smart contract on Ethereum network.
+Now in web3swift i don't see any method to deploy smart contract. I know there will be any other way of deploying but i don't know. can anyone please help in this regard?
+
+#### ANSWER:
+You can try using one of the following options.
+There is definitely an improvement for that API coming but I cannot tell when exactly that will be done.
+
+Options:
+
+1. Create the whole transaction
+`// Some smart contract instance`
+`let contract = web3Instance.contract(...)`
+
+``// A transaction ready to be signed and executed``
+``let writeTransaction = contract.prepareDeploy(bytecode: yourScBytecode)``
+``...``
+
+2. Create only encoded data - how a transaction object will be created is up to you.
+`// It throws only if you give two functions with exactly the same name and input but different output.`
+`// That's an invalid overloading of a function. We're safe here thus using `try!`.`
+`let contract = try! EthereumContract(abi: [])`
+
+`// There is also an option to pass constructor and input arguments`
+`let encodedData = contract.deploy(smartContractBytecode)`
+`...`
+
+[TODO - Answer @ShoaibKakal]
+source: https://github.com/skywinder/web3swift/issues/612
+
+### Question #51: Refactoring: Bloom filter improvement
+
+#### ANSWER:
+
+[Here you can find an implementation](https://manbytesgnu.org/eth-log-bloom.html) of a bloom filter that could be used to implement a better version of bloom9.
+Looks like this link is unsecured due to issues with SSL certificate so I copied the code snippet.
+
+This is not certain but looks like we can try to follow this example and potentially improve performance of bloom filter calculation:
+
+`# external imports
+`
+`import sha3
+`
+
+`class LogBloom:
+`
+
+    `def __init__(self):
+`
+        `self.content = bytearray(256)
+`
+
+
+   `def add(self, element):
+`
+       `if not isinstance(element, bytes):
+`
+           `raise ValueError('element must be bytes')
+`
+        `h = sha3.keccak_256()
+`
+        `h.update(element)
+`
+        `z = h.digest()
+`
+
+        `for j in range(3):
+`
+            `c = j * 2
+`
+            `v = int.from_bytes(z[c:c+2], byteorder='big')
+`
+            `v &= 0x07ff
+`
+            `m = 255 - int(v / 8)
+`
+            `n = v % 8
+`
+            `self.content[m] |= (1 << n)`
+
+
+source: https://github.com/skywinder/web3swift/issues/607
