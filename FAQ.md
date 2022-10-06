@@ -1239,48 +1239,6 @@ Options:
 [TODO - Answer @ShoaibKakal]
 source: https://github.com/skywinder/web3swift/issues/612
 
-### Question #51: Refactoring: Bloom filter improvement
-
-#### ANSWER:
-
-[Here you can find an implementation](https://manbytesgnu.org/eth-log-bloom.html) of a bloom filter that could be used to implement a better version of bloom9.
-Looks like this link is unsecured due to issues with SSL certificate so I copied the code snippet.
-
-This is not certain but looks like we can try to follow this example and potentially improve performance of bloom filter calculation:
-
-external imports
-```
-import sha3
-class LogBloom:
-
-    def __init__(self):
-        self.content = bytearray(256)
-
-   def add(self, element):
-       if not isinstance(element, bytes):
-           raise ValueError('element must be bytes')
-        h = sha3.keccak_256()
-        h.update(element)
-        z = h.digest()
-
-        for j in range(3):
-            c = j * 2
-            v = int.from_bytes(z[c:c+2], byteorder='big')
-            v &= 0x07ff
-            m = 255 - int(v / 8)
-            n = v % 8
-            self.content[m] |= (1 << n)
-```
-source: https://github.com/skywinder/web3swift/issues/607
 
 
-### Question #52: Add Decimal splitting SwiftLint rule
-Working with a large numbers in lib makes it error prone in term of putting wrong dimension, e.g `1_000_000` instead of `10_000_000`. Luckily swift allows to use notation above which makes it much clearer to see what exact dimension number have.
 
-So this notation should be forced with appropriate SwiftLint rule.
-
-#### ANSWER:
-Looks like this is what you are looking for: https://realm.github.io/SwiftLint/number_separator.html
-
-[TODO - Answer @yaroslavyaroslav]
-source: https://github.com/skywinder/web3swift/issues/602
