@@ -1311,3 +1311,218 @@ As long as you have the `TransactionHash` you can use `web3.eth.getTransactionDe
 
 [TODO - Answer @KittenYang]
 source: https://github.com/skywinder/web3swift/issues/597
+
+### Question #55: Transaction option is not applied to send translation
+There is a problem that the trasactionOptions cannot be used properly because of merge.
+In the Web3+ MutatingTransaction class, it is replaced by cleanedOptions. I want to know the reason.
+2.6.5 library version. Estimategas for EIP1559 is excellent. However, transaction option is not applied to send translation.
+
+`var options = writeTransaction.transactionOptions`
+        `options.nonce = .latest`
+        `options.callOnBlock = .latest`
+        `options.type = .eip1559`
+        `options.maxFeePerGas = .manual(maxFee)`
+        `options.maxPriorityFeePerGas = .manual(maxTip)`
+
+If you run sendTransactionPromise with the above options, maxFeePerGas and maxPriorityFeePerGas are ignored. There seems to be some problem when merge.
+
+`public func sendPromise(password: String = "web3swift", transactionOptions: TransactionOptions? = nil) -> Promise<TransactionSendingResult>{`
+    `let queue = self.web3.requestDispatcher.queue`
+    `return self.assemblePromise(transactionOptions: transactionOptions).then(on: queue) { transaction throws -> Promise<TransactionSendingResult> in`
+      `let mergedOptions = self.transactionOptions.merge(transactionOptions)`
+      `var cleanedOptions = TransactionOptions ()`
+      `cleanedOptions.to = mergedOptions.to`
+      `return self.web3.eth.sendTransactionPromise(transaction, transactionOptions: cleanedOptions, password: password)`
+    `}`
+`}`
+![image](https://user-images.githubusercontent.com/104884010/194286701-def44211-178a-473c-8c03-1f2a15d0833d.png)
+
+maxFeePerGas , maxPriorityFeePerGas, type, nonce all nil. Only from, to exists.
+
+`/// create a JSCON RPC Request object for the given transaction`
+`/// - Parameters:`
+`///   - method: RPC request method`
+`///   - transaction: the thansaction to encode/send`
+`///   - trasactionOptions: additional options for the transaction`
+`/// - Returns: a JSCONRPCrequest object`
+`static func createRequest(method: JSONRPCmethod, transaction: EthereumTransaction, transactionOptions: TransactionOptions?) -> JSONRPCrequest? {`
+   `let onBlock = transactionOptions?.callOnBlock?.stringValue`
+   `var request = JSONRPCrequest ()`
+
+   `request.method = method`
+   `let from = transactionOptions?.from`
+   `quard var txParams = transaction.encodeAsDictionary(from: from) else { return nil }`
+   `if method == .estimateGas || transactionOptions?.gasLimit == nil {`
+        `txParams.gas = nil`
+   `}`
+   `var params = [txParams] as [Encodable]`
+   `if method.requiredNumOfParameters == 2&& onBlock != nil {`
+      `params.append( onBlock as Encodable )`
+   `}`
+   `let pars = JSONRPCparams(params: params)`
+   `request.params = pars`
+   `if !request.isValid { return nil }`
+   `return request`
+`}`
+
+#### ANSWER:
+Here is even more proof that your transaction options will actually get into JSON RPC request's parameters.
+I've set `maxFeePerGa`s to .`manual(1)` and `maxPriorityFeePerGas` to .`manual(2)` which are `0x1` and `0x2` in HEX respectively.
+
+```
+▿ TransactionParameters
+  ▿ type : Optional<String>
+    - some : "0x2"
+  ▿ chainID : Optional<String>
+    - some : "0x181d7807ea5"
+  ▿ data : Optional<String>
+    - some : "0xd93c982100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000011536f6d6520696e70757420737472696e67000000000000000000000000000000"
+  ▿ from : Optional<String>
+    - some : "0xde0b295669a9fd93d5f28d9ec85e40f4cb697bae"
+  ▿ gas : Optional<String>
+    - some : "0xf1140"
+  - gasPrice : nil
+  ▿ maxFeePerGas : Optional<String>
+    - some : "0x1"
+  ▿ maxPriorityFeePerGas : Optional<String>
+    - some : "0x2"
+  ▿ accessList : Optional<Array<AccessListEntry>>
+    - some : 0 elements
+  ▿ to : Optional<String>
+    - some : "0xbb9bc244d798123fde783fcc1c72d3bb8c189413"
+  ▿ value : Optional<String>
+    - some : "0x759"
+```
+
+[TODO - Answer @Kristenlike1234]
+source: https://github.com/skywinder/web3swift/issues/586
+
+### Question #55: Deprecated description for Send ERC-20 Token 
+https://github.com/skywinder/web3swift#send-erc-20-token
+
+When send ERC-20 Token not needed line - "options.value = amount" because method "transfer" in erc20ABI is not "payable"
+
+#### ANSWER:
+Generally speaking ALL transactions need a value, even if not payable. So if the transaction has no value, set value to 0. The requirement for it to be set in options is there because value is a required field for a transaction on the chain.
+
+[TODO - Answer @6od9i]
+source: https://github.com/skywinder/web3swift/issues/568
+
+
+### Question #56: Import the keystore file when error
+when I import the Keystore file into the metamask, the error as :
+`Private key does not satisfy the curve requirements (ie. it is invalid)`
+where is the error, who can help me?
+
+#### ANSWER:
+I think you should search on a web for common solutions to recover your assets as there is nothing special we have here for you to help.
+
+[TODO - Answer @Crypjoe1]
+source: https://github.com/skywinder/web3swift/issues/564
+
+### Question #57: Best way to test smart contracts using this library
+I'm new in ethereum development and I found out that there is only one way to effectively test smart contracts is using 'truffle'. Truffle requires javascript knowledge and I don't really want to learn javascript.
+
+Can I use this library to interact with truffle (somehow) or directly with 'ganache' to effectively test smart contracts and work with them in production not using javascript? I need to know should I really learn javascript to become professional smart contract developer or not.
+
+Thanks!
+
+#### ANSWER:
+While you can test contracts using web3Swift, you'll likely find it easier and more efficient to use something like Remix for the contract development side, then transition to something like Web3Swift when you get to the application side of things.
+
+[TODO - Answer @xbladesub]
+source: https://github.com/skywinder/web3swift/issues/538
+
+### Question #58: Creating a new wallet is too slow
+macos Version :12.3
+xcode Version : 13.3
+cocospod Version:1.11.3
+Installing BigInt (5.2.0)
+Installing CryptoSwift (1.4.3)
+Installing PromiseKit (6.15.3)
+Installing Starscream (4.0.4)
+Installing secp256k1.c (0.1.2)
+Installing web3swift (2.6.0)
+![image](https://user-images.githubusercontent.com/104884010/194292471-02a9c801-1016-4766-a3bb-2014d1cf54b7.png)
+Creating a new wallet is too slow, 5 seconds to print information
+![image](https://user-images.githubusercontent.com/104884010/194292519-ebcb92a0-ea9a-497a-81c1-149469d6769e.png)
+
+![image](https://user-images.githubusercontent.com/104884010/194292544-df97647f-6a39-454a-b304-ff755ddf77aa.png)
+
+Get private key is too slow，5 seconds to print information
+The speed of creating wallet in web3swift version 2.3.0 is normal
+
+#### ANSWER:
+I can confirm that the issue lies between debug and release builds. I created a simple test app to create a private key.
+
+Debug Build/Run: `7.790989995002747`
+Release Build/Run: `0.10214793682098389`
+
+The issue is also exclusively when building via SPM, as SPM builds everything from source, using the app's build settings. XCode projects include the libraries as frameworks, which are built separately in release mode, so even a debug app, does not see the same performance hit.
+
+This not really an issue as it affects debugging only, and there is nothing we can really do about it. This is a known issue with CryptoSwift, you can follow the link posted in https://github.com/skywinder/web3swift/issues/535 if you want to know more.
+
+This issue should probably be closed at this point.
+
+[TODO - Answer @xhzth70911]
+source: https://github.com/skywinder/web3swift/issues/538
+
+### Question #59: Send ERC-20 Token
+macos 版本：12.3
+xcode 版本：13.3
+cocospod 版本：1.11.3
+web3swift (2.6.0) and web3swift (2.3.0)
+I send erc-20 token without option.Value can succeed, but I fill in option.Value will report an error in the future. How to deal with it
+
+Error reporting information:
+web3swift.Web3Error.processingError(desc: "Failed to fetch gas estimate")
+
+code:
+@IBAction func Ethe(_ sender: Any) {
+SendERC(value: "1.0", toAddressString: "0xd914c8b0BD935C4F5709Bd9F1ed2A5a01ADdFE1a")
+}
+```
+func SendERC(value:String,toAddressString:String){
+    
+    let walletAddress = EthereumAddress(address)!
+    let toAddress = EthereumAddress(toAddressString)!
+    let erc721ContractAddress = EthereumAddress("0x3aae468ffaa298147c7249ed10e03610bc932e26", ignoreChecksum: true)!
+    let contract = web3.contract(Web3.Utils.erc721ABI, at: erc721ContractAddress, abiVersion: 2)!
+    let tokenID = BigUInt(0)
+    let originalOwner = EthereumAddress(address)!
+   //print("tokenId :\(tokenID)")
+    let amount = Web3.Utils.parseToBigUInt(value, units: .eth)
+    var option = TransactionOptions.defaultOptions
+    option.from = walletAddress
+```
+// option.value = amount
+// option.gasLimit = .automatic
+// option.gasPrice = .automatic
+option.gasLimit = .manual(BigUInt(60000))
+do {
+let gasPriceResult = try web3.eth.getGasPrice()
+option.gasPrice = .manual(gasPriceResult)
+let method = "transferFrom"
+let tx = contract.write(method,
+parameters: [originalOwner, toAddress, tokenID] as [AnyObject],
+extraData: Data(),
+transactionOptions: option)!
+
+```
+  let result =  try! tx.send(password:password)
+        print("scu：\(result)")
+    } catch let e {
+       print("err:\(e)")
+    }
+}
+```
+
+I send erc-20 token without option Value can succeed, but I fill in option Value will report an error in the future
+Success:
+![image](https://user-images.githubusercontent.com/104884010/194293166-74f0f170-8c53-4f54-919f-59c297c33eef.png)
+
+#### ANSWER:
+Can you please provide the exact code for when it is failing? The error you show is for `gasLimit` estimation, and I can see no reason as to why, or how, you can get that error by simply setting `value` for the transaction.
+
+[TODO - Answer @xhzth70911]
+source: https://github.com/skywinder/web3swift/issues/539
