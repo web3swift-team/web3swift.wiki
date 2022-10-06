@@ -1226,7 +1226,6 @@ Options:
 ```
 `// Some smart contract instance`
 `let contract = web3Instance.contract(...)`
-```
 ``// A transaction ready to be signed and executed``
 ``let writeTransaction = contract.prepareDeploy(bytecode: yourScBytecode)``
 ``...``
@@ -1238,7 +1237,6 @@ Options:
 // It throws only if you give two functions with exactly the same name and input but different output.
 // That's an invalid overloading of a function. We're safe here thus using `try!`.
 let contract = try! EthereumContract(abi: [])`
-
 // There is also an option to pass constructor and input arguments
 let encodedData = contract.deploy(smartContractBytecode)
 ...
