@@ -1177,24 +1177,26 @@ We will fix that in the upcoming release.
 
 Temporarily you can use the implementation from Web3Signer.signEIP712 in a place where you need to construct a signature or you can create a copy of that function temporarily if you need that in multiple places:
 
-`public func signEIP712(_ eip712HashableMessage: EIP712Hashable,`
-                       `keystore: BIP32Keystore,`
-                       `verifyingContract: EthereumAddress,`
-                       `account: EthereumAddress,`
-                       `password: String? = nil,`
-                       `chainId: BigUInt? = nil) throws -> Data {`
+```
+public func signEIP712(_ eip712HashableMessage: EIP712Hashable,
+                       keystore: BIP32Keystore,
+                       verifyingContract: EthereumAddress,
+                       account: EthereumAddress,
+                       password: String? = nil,
+                       chainId: BigUInt? = nil) throws -> Data {
 
-    `let domainSeparator: EIP712DomainHashable = EIP712Domain(chainId: chainId, verifyingContract: verifyingContract)`
+    let domainSeparator: EIP712DomainHashable = EIP712Domain(chainId: chainId, verifyingContract: verifyingContract)
 
-    `let password = password ?? ""`
-    `let hash = try eip712encode(domainSeparator: domainSeparator, message: eip712HashableMessage)`
+   let password = password ?? ""
+    let hash = try eip712encode(domainSeparator: domainSeparator, message: eip712HashableMessage)
 
-    `guard let signature = try Web3Signer.signPersonalMessage(hash, keystore: keystore, account: account, password: password) else {`
-        `throw Web3Error.dataError`
-    `}`
+    guard let signature = try Web3Signer.signPersonalMessage(hash, keystore: keystore, account: account, password: password) else {
+        throw Web3Error.dataError
+    }
 
-    `return signature`
-`}`
+    return signature
+}
+```
 
 You can even copy-paste this function outside of any class/struct to make it accessible globally.
 I'll post updates here as PR will be opened and merged.
@@ -1220,13 +1222,14 @@ There is definitely an improvement for that API coming but I cannot tell when ex
 Options:
 
 1. Create the whole transaction
+```
 `// Some smart contract instance`
 `let contract = web3Instance.contract(...)`
-
+```
 ``// A transaction ready to be signed and executed``
 ``let writeTransaction = contract.prepareDeploy(bytecode: yourScBytecode)``
 ``...``
-
+```
 2. Create only encoded data - how a transaction object will be created is up to you.
 `// It throws only if you give two functions with exactly the same name and input but different output.`
 `// That's an invalid overloading of a function. We're safe here thus using `try!`.`
@@ -1316,54 +1319,58 @@ source: https://github.com/skywinder/web3swift/issues/597
 There is a problem that the trasactionOptions cannot be used properly because of merge.
 In the Web3+ MutatingTransaction class, it is replaced by cleanedOptions. I want to know the reason.
 2.6.5 library version. Estimategas for EIP1559 is excellent. However, transaction option is not applied to send translation.
-
-`var options = writeTransaction.transactionOptions`
-        `options.nonce = .latest`
-        `options.callOnBlock = .latest`
-        `options.type = .eip1559`
-        `options.maxFeePerGas = .manual(maxFee)`
-        `options.maxPriorityFeePerGas = .manual(maxTip)`
+```
+var options = writeTransaction.transactionOptions
+        options.nonce = .latest
+        options.callOnBlock = .latest
+        options.type = .eip1559
+        options.maxFeePerGas = .manual(maxFee)
+        options.maxPriorityFeePerGas = .manual(maxTip)
+```
 
 If you run sendTransactionPromise with the above options, maxFeePerGas and maxPriorityFeePerGas are ignored. There seems to be some problem when merge.
 
-`public func sendPromise(password: String = "web3swift", transactionOptions: TransactionOptions? = nil) -> Promise<TransactionSendingResult>{`
-    `let queue = self.web3.requestDispatcher.queue`
-    `return self.assemblePromise(transactionOptions: transactionOptions).then(on: queue) { transaction throws -> Promise<TransactionSendingResult> in`
-      `let mergedOptions = self.transactionOptions.merge(transactionOptions)`
-      `var cleanedOptions = TransactionOptions ()`
-      `cleanedOptions.to = mergedOptions.to`
-      `return self.web3.eth.sendTransactionPromise(transaction, transactionOptions: cleanedOptions, password: password)`
-    `}`
-`}`
+```
+public func sendPromise(password: String = "web3swift", transactionOptions: TransactionOptions? = nil) -> Promise<TransactionSendingResult>{
+    let queue = self.web3.requestDispatcher.queue
+    return self.assemblePromise(transactionOptions: transactionOptions).then(on: queue) { transaction throws -> Promise<TransactionSendingResult> in
+      let mergedOptions = self.transactionOptions.merge(transactionOptions)
+      var cleanedOptions = TransactionOptions ()
+      cleanedOptions.to = mergedOptions.to
+      return self.web3.eth.sendTransactionPromise(transaction, transactionOptions: cleanedOptions, password: password)
+    }
+}
+```
 ![image](https://user-images.githubusercontent.com/104884010/194286701-def44211-178a-473c-8c03-1f2a15d0833d.png)
 
 maxFeePerGas , maxPriorityFeePerGas, type, nonce all nil. Only from, to exists.
 
-`/// create a JSCON RPC Request object for the given transaction`
-`/// - Parameters:`
-`///   - method: RPC request method`
-`///   - transaction: the thansaction to encode/send`
-`///   - trasactionOptions: additional options for the transaction`
-`/// - Returns: a JSCONRPCrequest object`
-`static func createRequest(method: JSONRPCmethod, transaction: EthereumTransaction, transactionOptions: TransactionOptions?) -> JSONRPCrequest? {`
-   `let onBlock = transactionOptions?.callOnBlock?.stringValue`
-   `var request = JSONRPCrequest ()`
+```
+/// create a JSCON RPC Request object for the given transaction
+/// - Parameters:
+///   - method: RPC request method
+///   - transaction: the thansaction to encode/send
+///   - trasactionOptions: additional options for the transaction
+/// - Returns: a JSCONRPCrequest object
+static func createRequest(method: JSONRPCmethod, transaction: EthereumTransaction, transactionOptions: TransactionOptions?) -> JSONRPCrequest? {
+   let onBlock = transactionOptions?.callOnBlock?.stringValue
+   var request = JSONRPCrequest ()
 
-   `request.method = method`
-   `let from = transactionOptions?.from`
-   `quard var txParams = transaction.encodeAsDictionary(from: from) else { return nil }`
-   `if method == .estimateGas || transactionOptions?.gasLimit == nil {`
-        `txParams.gas = nil`
-   `}`
-   `var params = [txParams] as [Encodable]`
-   `if method.requiredNumOfParameters == 2&& onBlock != nil {`
-      `params.append( onBlock as Encodable )`
-   `}`
-   `let pars = JSONRPCparams(params: params)`
-   `request.params = pars`
-   `if !request.isValid { return nil }`
-   `return request`
-`}`
+   request.method = method
+   let from = transactionOptions?.from
+   quard var txParams = transaction.encodeAsDictionary(from: from) else { return nil }
+   if method == .estimateGas || transactionOptions?.gasLimit == nil {
+        txParams.gas = nil
+   }
+   var params = [txParams] as [Encodable]
+   if method.requiredNumOfParameters == 2&& onBlock != nil {
+      params.append( onBlock as Encodable )
+   }
+   let pars = JSONRPCparams(params: params)
+   request.params = pars
+   if !request.isValid { return nil }
+   return request``}
+```
 
 #### ANSWER:
 Here is even more proof that your transaction options will actually get into JSON RPC request's parameters.
