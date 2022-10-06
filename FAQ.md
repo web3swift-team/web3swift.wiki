@@ -1240,5 +1240,74 @@ Options:
 source: https://github.com/skywinder/web3swift/issues/612
 
 
+### Question #51: SPM Package Not Working With 3.0.0 Version
 
+I created a project from scratch and tried to use SPM 3.0.0 version. I just tried a simple implementation:
+`let walletAddress = try? BIP32Keystore(mnemonics: "" , prefixPath: "")`
+I am getting this error:
+`Cannot find 'BIP32Keystore' in scope`
 
+I can't access anything inside the library.
+
+#### ANSWER:
+
+You have to add `import Core` alongside to `import Web3Swift` to your sources to make it works.
+
+[TODO - Answer @rocxteady]
+source: https://github.com/skywinder/web3swift/issues/629
+
+### Question #52: Error while installing from develop branch
+Hi! I tried to install the develop branch to get the EIP712 fix but I get an web3core error while installing it with cacaopods.
+
+_[!] CocoaPods could not find compatible versions for pod "Web3Core":
+In Podfile:
+web3swift (from `https://github.com/OnChainArt/web3swift.git`) was resolved to 3.0.0, which depends on
+Web3Core (~> 3.0.0)
+
+None of your spec sources contain a spec satisfying the dependency: `Web3Core (~> 3.0.0)`.
+
+You have either:
+
+out-of-date source repos which you can update with `pod repo update` or with `pod install --repo-update`.
+mistyped the name or version.
+not added the source repo that hosts the Podspec to your Podfile._
+
+#### ANSWER:
+Yep, due to package split to two modules and cocoapods dependency issue it's not released on cocoapods yet. We're working on it, but it could take up to few more weeks.
+
+[TODO - Answer @OnChainArt]
+source: https://github.com/skywinder/web3swift/issues/626
+
+### Question #53: Will web3 and eth have circle reference issues?
+```
+class web3{
+
+    var ethInstance: web3.Eth?
+    ....
+   
+    public class Eth: TransactionOptionsInheritable {
+        ...
+        public init(provider prov: Web3Provider, web3 web3instance: web3) {
+            provider = prov
+            web3 = web3instance
+        }
+    }
+```
+I didn't see the release of web3 in 'debug memory graph'.
+
+#### ANSWER:
+Please try new major update, is this issue is still represents there?
+
+[TODO - Answer @vincentiss]
+source: https://github.com/skywinder/web3swift/issues/601
+
+### Question #54: How to read internal transaction？
+I write a transaction with a smart contract,but the result what I want to retrieve is inside Internal Transactions. so How can I get the internal transactions?
+If I can use ‘eth_call’ method to get a tx information? And how can I make it in this repo?
+Thanks for answering.
+
+#### ANSWER:
+As long as you have the `TransactionHash` you can use `web3.eth.getTransactionDetails()` to retrieve the transaction itself. `getTransactionDetails` returns a structure with a meber called `.transaction` which is the decoded transaction. From there you have access to all the parameters and data that was encoded within the transaction. Note that if the transaction was a contract call, you will need to do some further decoding of the data field to get at that `data`, as that will be contract specific.
+
+[TODO - Answer @KittenYang]
+source: https://github.com/skywinder/web3swift/issues/597
