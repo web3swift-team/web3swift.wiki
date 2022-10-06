@@ -1222,6 +1222,7 @@ There is definitely an improvement for that API coming but I cannot tell when ex
 Options:
 
 1. Create the whole transaction
+
 ```
 `// Some smart contract instance`
 `let contract = web3Instance.contract(...)`
@@ -1230,14 +1231,18 @@ Options:
 ``let writeTransaction = contract.prepareDeploy(bytecode: yourScBytecode)``
 ``...``
 ```
-2. Create only encoded data - how a transaction object will be created is up to you.
-`// It throws only if you give two functions with exactly the same name and input but different output.`
-`// That's an invalid overloading of a function. We're safe here thus using `try!`.`
-`let contract = try! EthereumContract(abi: [])`
 
-`// There is also an option to pass constructor and input arguments`
-`let encodedData = contract.deploy(smartContractBytecode)`
-`...`
+2. Create only encoded data - how a transaction object will be created is up to you.
+
+```
+// It throws only if you give two functions with exactly the same name and input but different output.
+// That's an invalid overloading of a function. We're safe here thus using `try!`.
+let contract = try! EthereumContract(abi: [])`
+
+// There is also an option to pass constructor and input arguments
+let encodedData = contract.deploy(smartContractBytecode)
+...
+```
 
 [TODO - Answer @ShoaibKakal]
 source: https://github.com/skywinder/web3swift/issues/612
