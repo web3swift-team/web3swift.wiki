@@ -16,4 +16,5 @@ If you are using this library in your project, please [add one](https://github.c
 * [Alice Wallet](https://github.com/alicedapp/AliceX)
 * [web3-react-native](https://github.com/cawfree/web3-react-native)
 * [ProLabArt](https://prolabart.com)
+* [easy](https://twitter.com/___eazymoney/status/1555585514421555200?s=21&t=jh02dlOv9tvCiG_8VuGC2w)
 * And the most valuable for us, [Your awesome iOS app](https://github.com/skywinder/web3swift/wiki/Our-Customers/_edit). :wink:
