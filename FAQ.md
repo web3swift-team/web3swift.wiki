@@ -1536,3 +1536,147 @@ Can you please provide the exact code for when it is failing? The error you show
 
 [TODO - Answer @xhzth70911]
 source: https://github.com/skywinder/web3swift/issues/539
+
+
+### Question #61: nodeError(desc: "transaction underpriced")
+
+I make the transaction from json:
+```
+["object": {
+    data = 0x7ff36ab500000000000000000000000000000000000000000000000000034039a4aab0bf0000000000000000000000000000000000000000000000000000000000000080000000000000000000000000dcafb08f535d986c72ac254fe0bb225ccc0f77fc00000000000000000000000000000000000000000000000000000000c44d75b900000000000000000000000000000000000000000000000000000000000000030000000000000000000000000d500b1d8e8ef31e21c99d1db9a6444d3adf12700000000000000000000000008f3cf7ad23cd3cadbd9735aff958023239c6a063000000000000000000000000831753dd7087cac61ab5644b308642cc1c33dc13;
+    from = 0xdcafb08f535d986c72ac254fe0bb225ccc0f77fc;
+    gas = 0x50315;
+    to = 0xa5e0829caced8ffdd4de3c43696c57f7d7a678ff;
+    value = 0x16345785d8a0000;
+}, "name": signTransaction, "id": 1646704788011]
+```
+`
+TransactionOptions(to: Optional(web3swift.EthereumAddress(_address: "0xa5e0829caced8ffdd4de3c43696c57f7d7a678ff", type: web3swift.EthereumAddress.AddressType.normal)), from: Optional(web3swift.EthereumAddress(_address: "0xdcafb08f535d986c72ac254fe0bb225ccc0f77fc", type: web3swift.EthereumAddress.AddressType.normal)), gasLimit: Optional(web3swift.TransactionOptions.GasLimitPolicy.manual(328469)), gasPrice: Optional(web3swift.TransactionOptions.GasPricePolicy.manual(1845490560)), value: Optional(100000000000000000), nonce: Optional(web3swift.TransactionOptions.NoncePolicy.latest), callOnBlock: Optional(web3swift.TransactionOptions.CallingBlockPolicy.pending))
+
+Transaction
+Nonce: 68
+Gas price: 1845490560
+Gas limit: 328469
+To: 0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff
+Value: 100000000000000000
+Data: 0x7ff36ab500000000000000000000000000000000000000000000000000034039a4aab0bf0000000000000000000000000000000000000000000000000000000000000080000000000000000000000000dcafb08f535d986c72ac254fe0bb225ccc0f77fc00000000000000000000000000000000000000000000000000000000c44d75b900000000000000000000000000000000000000000000000000000000000000030000000000000000000000000d500b1d8e8ef31e21c99d1db9a6444d3adf12700000000000000000000000008f3cf7ad23cd3cadbd9735aff958023239c6a063000000000000000000000000831753dd7087cac61ab5644b308642cc1c33dc13
+v: 1
+r: 0
+s: 0
+Intrinsic chainID: Optional(137)
+Infered chainID: Optional(1)
+sender: nil
+`
+```
+// Polygon Mainnet
+let web333 = web3(provider: Web3HttpProvider(URL(string: "https://polygon-mainnet.g.alchemy.com/v2/X7YSnkDc6on7md1Tabt2ECssPYtJ4wCm")!, network: Networks.Custom(networkID: BigUInt(137)))!)
+
+let options = TransactionOptions.fromJSON(dic)
+var transaction = EthereumTransaction.fromJSON(dic)
+let pendingNonce = try web333.eth.getTransactionCount(address: walletAdd, onBlock: "pending")
+let latestNonce = try web333.eth.getTransactionCount(address: walletAdd, onBlock: "latest")
+let selectedNonce = max(pendingNonce, latestNonce)
+transaction.nonce = selectedNonce
+transaction.UNSAFE_setChainID(BigUInt(137))
+let result = try web333.eth.sendTransaction(transaction, transactionOptions: options, password: password)
+```
+
+#### ANSWER:
+A number of changes have been made around Transactions since this was posted. Unfortunately the fromJSON functions were prematurely removed from the API along the way. (Though I've now restored them in https://github.com/skywinder/web3swift/pull/558)
+
+Can you try testing now using https://github.com/skywinder/web3swift/pull/558 as your base, to see if the issue has been resolved? Barring any issues, the PR should be merged in early next week with the next 2.x release.
+
+If you use SPM you can repoint it to use the PR temporarily for testing:
+`.package(url: "https://github.com/skywinder/web3swift.git", branch: "pull/558/head")`
+
+[TODO - Answer @AlleniCode]
+source: https://github.com/skywinder/web3swift/issues/476
+
+### Question #62: Generics.swift:17:28: 'exported: true' has no effect in '_specialize' attribute
+I have facing this issues when running ,this issues found in crypto swift frame work please check and fix it
+pod 'web3swift', :git => 'https://github.com/lvyikai/web3swift'
+
+I have used but it's fixed ,it's show some bugs
+Cannot find 'keystoreManager' in scope
+let pkData = try! keystoreManager.UNSAFE_getPrivateKeyData(password: pw, account: ethereumAddress).toHexString()
+keystoreManager not found
+
+#### ANSWER:
+
+update your Podfile
+`pod 'web3swift', :git => 'https://github.com/skywinder/web3swift.git'`
+then
+`pod update`
+This is a good solution and will work when you use `Podfile` in a project whose dependencies are managed by CocoaPods
+
+Here is the same issue but in a different place.
+When developing a framework and using `*.podspec` there is no option to specify the source URL (correct me if I'm wrong) making it impossible to use `web3swift` as a dependency because it fails on `pod lib lint`. https://github.com/CocoaPods/CocoaPods/issues/4921#issuecomment-801286927
+
+Note that there is an Unreleased version of the web3swift in CocoaPods repository that will solve this issue: https://cocoapods.org/pods/web3swift#changelog
+![image](https://user-images.githubusercontent.com/104884010/194475124-77d7cbf9-d761-4bb4-a605-9a336e667829.png)
+
+Here is my podspec:
+```
+Pod::Spec.new do |s|
+    s.name             = 'my-framework'
+    s.version          = '0.1.0'
+    s.summary          = 'My first framework'
+    s.description      = <<-DESC
+    My first framework: the main goal is to learn.
+    DESC
+    
+    s.homepage         = 'https://github.com/JeneaVn/my-framework'
+    s.license          = { :type => 'MIT', :file => 'LICENSE' }
+    s.author           = { 'Evghenii Vranceanu (JeneaVn)' => 'jeneavranceanu@gmail.com' }
+    s.source           = { :git => 'https://github.com/JeneaVn/my-framework.git', :tag => s.version.to_s }
+    s.ios.deployment_target = '11.0'
+    s.swift_version = '5.0'
+    s.source_files = 'my-framework/Classes/**/*'
+    
+    s.dependency 'Alamofire', '~> 5.4'
+    s.dependency 'web3swift', '~> 2.3.0'
+    
+end
+```
+
+Here is the output of `pod lib lint --no-clean:`
+
+```
+$ pod lib lint --no-clean
+
+ -> my-framework (0.1.0)
+    - ERROR | [iOS] xcodebuild: Returned an unsuccessful exit code. You can use `--verbose` for more information.
+    - NOTE  | xcodebuild:  note: Using new build system
+    - NOTE  | xcodebuild:  note: Building targets in parallel
+    - NOTE  | xcodebuild:  note: Using codesigning identity override: -
+    - NOTE  | xcodebuild:  note: Build preparation complete
+    - NOTE  | [iOS] xcodebuild:  note: Planning build
+    - NOTE  | [iOS] xcodebuild:  note: Analyzing workspace
+    - NOTE  | [iOS] xcodebuild:  note: Constructing build description
+    - NOTE  | [iOS] xcodebuild:  Pods.xcodeproj: warning: The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 8.0, but the range of supported deployment target versions is 9.0 to 14.5.99. (in target 'Starscream' from project 'Pods')
+    - NOTE  | [iOS] xcodebuild:  Pods.xcodeproj: warning: The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 8.0, but the range of supported deployment target versions is 9.0 to 14.5.99. (in target 'secp256k1.c' from project 'Pods')
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/Generics.swift:17:28: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/Generics.swift:35:28: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/Generics.swift:36:28: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/Generics.swift:37:28: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/Generics.swift:38:28: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/Generics.swift:39:28: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/Generics.swift:40:28: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/UInt16+Extension.swift:18:32: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/UInt16+Extension.swift:23:32: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/UInt32+Extension.swift:27:32: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/UInt32+Extension.swift:32:32: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/UInt64+Extension.swift:18:32: error: 'exported: true' has no effect in '_specialize' attribute
+    - ERROR | [iOS] xcodebuild:  CryptoSwift/Sources/CryptoSwift/UInt64+Extension.swift:23:32: error: 'exported: true' has no effect in '_specialize' attribute
+    - NOTE  | [iOS] xcodebuild:  warning: Skipping code signing because the target does not have an Info.plist file and one is not being generated automatically. (in target 'App' from project 'App')
+    - NOTE  | [iOS] xcodebuild:  Pods.xcodeproj: warning: The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 8.0, but the range of supported deployment target versions is 9.0 to 14.5.99. (in target 'PromiseKit' from project 'Pods')
+    - NOTE  | [iOS] xcodebuild:  Pods.xcodeproj: warning: The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 8.0, but the range of supported deployment target versions is 9.0 to 14.5.99. (in target 'CryptoSwift' from project 'Pods')
+    - NOTE  | [iOS] xcodebuild:  Pods.xcodeproj: warning: The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 8.0, but the range of supported deployment target versions is 9.0 to 14.5.99. (in target 'BigInt' from project 'Pods')
+
+Pods workspace available at `/var/folders/3z/855j620160l9bh2l3tfq547r0000gn/T/CocoaPods-Lint-20210908-87862-1tgfi88-my-framework/App.xcworkspace` for inspection.
+
+[!] my-framework did not pass validation, due to 14 errors.
+```
+
+[TODO - Answer @jesuasir007]
+source: https://github.com/skywinder/web3swift/issues/363
