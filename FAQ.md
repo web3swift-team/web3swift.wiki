@@ -1168,45 +1168,7 @@ I recommend you to go through the tests of web3swift to check the examples.
 [TODO - Answer @ungaro]
 source: https://github.com/skywinder/web3swift/issues/2
 
-### Question #49: Create a EIP712 TypedData signature?
-I need to do a EIP712 signature in my app. I saw that web3swift allowed EIP712 but when I saw the test file https://github.com/skywinder/web3swift/blob/e733e077a613cba3a68ec7b480f1f7ef1a22d316/Tests/web3swiftTests/localTests/EIP712Tests.swift I saw that it uses a predetermined Gnosis SafeTX. I would like to know how to change the parameters of the safetx to be able to create a correct signature.
-
-#### ANSWER:
-Looks like `Web3Signer.signEIP712` must accept any `EIP712Hashable` object and not just `SafeTx`. That's a mistake on the side of the library. I've just updated locally the type of the first input argument of that function, ran tests and can confirm that it will fix the issue.
-We will fix that in the upcoming release.
-
-Temporarily you can use the implementation from Web3Signer.signEIP712 in a place where you need to construct a signature or you can create a copy of that function temporarily if you need that in multiple places:
-
-```
-public func signEIP712(_ eip712HashableMessage: EIP712Hashable,
-                       keystore: BIP32Keystore,
-                       verifyingContract: EthereumAddress,
-                       account: EthereumAddress,
-                       password: String? = nil,
-                       chainId: BigUInt? = nil) throws -> Data {
-
-    let domainSeparator: EIP712DomainHashable = EIP712Domain(chainId: chainId, verifyingContract: verifyingContract)
-
-   let password = password ?? ""
-    let hash = try eip712encode(domainSeparator: domainSeparator, message: eip712HashableMessage)
-
-    guard let signature = try Web3Signer.signPersonalMessage(hash, keystore: keystore, account: account, password: password) else {
-        throw Web3Error.dataError
-    }
-
-    return signature
-}
-```
-
-You can even copy-paste this function outside of any class/struct to make it accessible globally.
-I'll post updates here as PR will be opened and merged.
-
-Looks like you'll have to wait until this fix is released as `eip712encode` function is not public.
-
-[TODO - Answer @OnChainArt]
-source: https://github.com/skywinder/web3swift/issues/617
-
-### Question #50: How can we deploy smart contract using webe3swift?
+### Question #49: How can we deploy smart contract using webe3swift?
 
 In web3java, i can deploy a smart contract by following the methods
 
@@ -1246,7 +1208,7 @@ let encodedData = contract.deploy(smartContractBytecode)
 source: https://github.com/skywinder/web3swift/issues/612
 
 
-### Question #51: SPM Package Not Working With 3.0.0 Version
+### Question #50: SPM Package Not Working With 3.0.0 Version
 
 I created a project from scratch and tried to use SPM 3.0.0 version. I just tried a simple implementation:
 `let walletAddress = try? BIP32Keystore(mnemonics: "" , prefixPath: "")`
@@ -1262,52 +1224,7 @@ You have to add `import Core` alongside to `import Web3Swift` to your sources to
 [TODO - Answer @rocxteady]
 source: https://github.com/skywinder/web3swift/issues/629
 
-### Question #52: Error while installing from develop branch
-Hi! I tried to install the develop branch to get the EIP712 fix but I get an web3core error while installing it with cacaopods.
-
-_[!] CocoaPods could not find compatible versions for pod "Web3Core":
-In Podfile:
-web3swift (from `https://github.com/OnChainArt/web3swift.git`) was resolved to 3.0.0, which depends on
-Web3Core (~> 3.0.0)
-
-None of your spec sources contain a spec satisfying the dependency: `Web3Core (~> 3.0.0)`.
-
-You have either:
-
-out-of-date source repos which you can update with `pod repo update` or with `pod install --repo-update`.
-mistyped the name or version.
-not added the source repo that hosts the Podspec to your Podfile._
-
-#### ANSWER:
-Yep, due to package split to two modules and cocoapods dependency issue it's not released on cocoapods yet. We're working on it, but it could take up to few more weeks.
-
-[TODO - Answer @OnChainArt]
-source: https://github.com/skywinder/web3swift/issues/626
-
-### Question #53: Will web3 and eth have circle reference issues?
-```
-class web3{
-
-    var ethInstance: web3.Eth?
-    ....
-   
-    public class Eth: TransactionOptionsInheritable {
-        ...
-        public init(provider prov: Web3Provider, web3 web3instance: web3) {
-            provider = prov
-            web3 = web3instance
-        }
-    }
-```
-I didn't see the release of web3 in 'debug memory graph'.
-
-#### ANSWER:
-Please try new major update, is this issue is still represents there?
-
-[TODO - Answer @vincentiss]
-source: https://github.com/skywinder/web3swift/issues/601
-
-### Question #54: How to read internal transaction？
+### Question #51: How to read internal transaction？
 I write a transaction with a smart contract,but the result what I want to retrieve is inside Internal Transactions. so How can I get the internal transactions?
 If I can use ‘eth_call’ method to get a tx information? And how can I make it in this repo?
 Thanks for answering.
@@ -1318,96 +1235,7 @@ As long as you have the `TransactionHash` you can use `web3.eth.getTransactionDe
 [TODO - Answer @KittenYang]
 source: https://github.com/skywinder/web3swift/issues/597
 
-### Question #55: Transaction option is not applied to send translation
-There is a problem that the trasactionOptions cannot be used properly because of merge.
-In the Web3+ MutatingTransaction class, it is replaced by cleanedOptions. I want to know the reason.
-2.6.5 library version. Estimategas for EIP1559 is excellent. However, transaction option is not applied to send translation.
-```
-var options = writeTransaction.transactionOptions
-        options.nonce = .latest
-        options.callOnBlock = .latest
-        options.type = .eip1559
-        options.maxFeePerGas = .manual(maxFee)
-        options.maxPriorityFeePerGas = .manual(maxTip)
-```
-
-If you run sendTransactionPromise with the above options, maxFeePerGas and maxPriorityFeePerGas are ignored. There seems to be some problem when merge.
-
-```
-public func sendPromise(password: String = "web3swift", transactionOptions: TransactionOptions? = nil) -> Promise<TransactionSendingResult>{
-    let queue = self.web3.requestDispatcher.queue
-    return self.assemblePromise(transactionOptions: transactionOptions).then(on: queue) { transaction throws -> Promise<TransactionSendingResult> in
-      let mergedOptions = self.transactionOptions.merge(transactionOptions)
-      var cleanedOptions = TransactionOptions ()
-      cleanedOptions.to = mergedOptions.to
-      return self.web3.eth.sendTransactionPromise(transaction, transactionOptions: cleanedOptions, password: password)
-    }
-}
-```
-![image](https://user-images.githubusercontent.com/104884010/194286701-def44211-178a-473c-8c03-1f2a15d0833d.png)
-
-maxFeePerGas , maxPriorityFeePerGas, type, nonce all nil. Only from, to exists.
-
-```
-/// create a JSCON RPC Request object for the given transaction
-/// - Parameters:
-///   - method: RPC request method
-///   - transaction: the thansaction to encode/send
-///   - trasactionOptions: additional options for the transaction
-/// - Returns: a JSCONRPCrequest object
-static func createRequest(method: JSONRPCmethod, transaction: EthereumTransaction, transactionOptions: TransactionOptions?) -> JSONRPCrequest? {
-   let onBlock = transactionOptions?.callOnBlock?.stringValue
-   var request = JSONRPCrequest ()
-
-   request.method = method
-   let from = transactionOptions?.from
-   quard var txParams = transaction.encodeAsDictionary(from: from) else { return nil }
-   if method == .estimateGas || transactionOptions?.gasLimit == nil {
-        txParams.gas = nil
-   }
-   var params = [txParams] as [Encodable]
-   if method.requiredNumOfParameters == 2&& onBlock != nil {
-      params.append( onBlock as Encodable )
-   }
-   let pars = JSONRPCparams(params: params)
-   request.params = pars
-   if !request.isValid { return nil }
-   return request``}
-```
-
-#### ANSWER:
-Here is even more proof that your transaction options will actually get into JSON RPC request's parameters.
-I've set `maxFeePerGa`s to .`manual(1)` and `maxPriorityFeePerGas` to .`manual(2)` which are `0x1` and `0x2` in HEX respectively.
-
-```
-▿ TransactionParameters
-  ▿ type : Optional<String>
-    - some : "0x2"
-  ▿ chainID : Optional<String>
-    - some : "0x181d7807ea5"
-  ▿ data : Optional<String>
-    - some : "0xd93c982100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000011536f6d6520696e70757420737472696e67000000000000000000000000000000"
-  ▿ from : Optional<String>
-    - some : "0xde0b295669a9fd93d5f28d9ec85e40f4cb697bae"
-  ▿ gas : Optional<String>
-    - some : "0xf1140"
-  - gasPrice : nil
-  ▿ maxFeePerGas : Optional<String>
-    - some : "0x1"
-  ▿ maxPriorityFeePerGas : Optional<String>
-    - some : "0x2"
-  ▿ accessList : Optional<Array<AccessListEntry>>
-    - some : 0 elements
-  ▿ to : Optional<String>
-    - some : "0xbb9bc244d798123fde783fcc1c72d3bb8c189413"
-  ▿ value : Optional<String>
-    - some : "0x759"
-```
-
-[TODO - Answer @Kristenlike1234]
-source: https://github.com/skywinder/web3swift/issues/586
-
-### Question #56: Deprecated description for Send ERC-20 Token 
+### Question #52: Deprecated description for Send ERC-20 Token 
 https://github.com/skywinder/web3swift#send-erc-20-token
 
 When send ERC-20 Token not needed line - "options.value = amount" because method "transfer" in erc20ABI is not "payable"
@@ -1419,18 +1247,7 @@ Generally speaking ALL transactions need a value, even if not payable. So if the
 source: https://github.com/skywinder/web3swift/issues/568
 
 
-### Question #57: Import the keystore file when error
-when I import the Keystore file into the metamask, the error as :
-`Private key does not satisfy the curve requirements (ie. it is invalid)`
-where is the error, who can help me?
-
-#### ANSWER:
-I think you should search on a web for common solutions to recover your assets as there is nothing special we have here for you to help.
-
-[TODO - Answer @Crypjoe1]
-source: https://github.com/skywinder/web3swift/issues/564
-
-### Question #58: Best way to test smart contracts using this library
+### Question #53: Best way to test smart contracts using this library
 I'm new in ethereum development and I found out that there is only one way to effectively test smart contracts is using 'truffle'. Truffle requires javascript knowledge and I don't really want to learn javascript.
 
 Can I use this library to interact with truffle (somehow) or directly with 'ganache' to effectively test smart contracts and work with them in production not using javascript? I need to know should I really learn javascript to become professional smart contract developer or not.
@@ -1443,7 +1260,7 @@ While you can test contracts using web3Swift, you'll likely find it easier and m
 [TODO - Answer @xbladesub]
 source: https://github.com/skywinder/web3swift/issues/538
 
-### Question #59: Creating a new wallet is too slow
+### Question #54: Creating a new wallet is too slow
 macos Version :12.3
 xcode Version : 13.3
 cocospod Version:1.11.3
@@ -1475,70 +1292,9 @@ This not really an issue as it affects debugging only, and there is nothing we c
 This issue should probably be closed at this point.
 
 [TODO - Answer @xhzth70911]
-source: https://github.com/skywinder/web3swift/issues/538
+source: https://github.com/skywinder/web3swift/issues/532
 
-### Question #60: Send ERC-20 Token
-macos 版本：12.3
-xcode 版本：13.3
-cocospod 版本：1.11.3
-web3swift (2.6.0) and web3swift (2.3.0)
-I send erc-20 token without option.Value can succeed, but I fill in option.Value will report an error in the future. How to deal with it
-
-Error reporting information:
-web3swift.Web3Error.processingError(desc: "Failed to fetch gas estimate")
-
-code:
-@IBAction func Ethe(_ sender: Any) {
-SendERC(value: "1.0", toAddressString: "0xd914c8b0BD935C4F5709Bd9F1ed2A5a01ADdFE1a")
-}
-```
-func SendERC(value:String,toAddressString:String){
-    
-    let walletAddress = EthereumAddress(address)!
-    let toAddress = EthereumAddress(toAddressString)!
-    let erc721ContractAddress = EthereumAddress("0x3aae468ffaa298147c7249ed10e03610bc932e26", ignoreChecksum: true)!
-    let contract = web3.contract(Web3.Utils.erc721ABI, at: erc721ContractAddress, abiVersion: 2)!
-    let tokenID = BigUInt(0)
-    let originalOwner = EthereumAddress(address)!
-   //print("tokenId :\(tokenID)")
-    let amount = Web3.Utils.parseToBigUInt(value, units: .eth)
-    var option = TransactionOptions.defaultOptions
-    option.from = walletAddress
-```
-// option.value = amount
-// option.gasLimit = .automatic
-// option.gasPrice = .automatic
-option.gasLimit = .manual(BigUInt(60000))
-do {
-let gasPriceResult = try web3.eth.getGasPrice()
-option.gasPrice = .manual(gasPriceResult)
-let method = "transferFrom"
-let tx = contract.write(method,
-parameters: [originalOwner, toAddress, tokenID] as [AnyObject],
-extraData: Data(),
-transactionOptions: option)!
-
-```
-  let result =  try! tx.send(password:password)
-        print("scu：\(result)")
-    } catch let e {
-       print("err:\(e)")
-    }
-}
-```
-
-I send erc-20 token without option Value can succeed, but I fill in option Value will report an error in the future
-Success:
-![image](https://user-images.githubusercontent.com/104884010/194293166-74f0f170-8c53-4f54-919f-59c297c33eef.png)
-
-#### ANSWER:
-Can you please provide the exact code for when it is failing? The error you show is for `gasLimit` estimation, and I can see no reason as to why, or how, you can get that error by simply setting `value` for the transaction.
-
-[TODO - Answer @xhzth70911]
-source: https://github.com/skywinder/web3swift/issues/539
-
-
-### Question #61: nodeError(desc: "transaction underpriced")
+### Question #55: nodeError(desc: "transaction underpriced")
 
 I make the transaction from json:
 ```
@@ -1592,7 +1348,7 @@ If you use SPM you can repoint it to use the PR temporarily for testing:
 [TODO - Answer @AlleniCode]
 source: https://github.com/skywinder/web3swift/issues/476
 
-### Question #62: Generics.swift:17:28: 'exported: true' has no effect in '_specialize' attribute
+### Question #56: Generics.swift:17:28: 'exported: true' has no effect in '_specialize' attribute
 I have facing this issues when running ,this issues found in crypto swift frame work please check and fix it
 pod 'web3swift', :git => 'https://github.com/lvyikai/web3swift'
 
