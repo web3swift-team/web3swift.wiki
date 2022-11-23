@@ -8,7 +8,7 @@ Thank you for your support!
 [![Star History Chart](https://api.star-history.com/svg?repos=Boilertalk/Web3.swift,MercuryProtocol/web3.swift,argentlabs/web3.swift,web3swift-team/web3swift&type=Date)](https://star-history.com/#Boilertalk/Web3.swift&MercuryProtocol/web3.swift&argentlabs/web3.swift&web3swift-team/web3swift&Date)
 
 
-1. 🚀 [web3swift (2.1.6)](https://github.com/matter-labs/web3swift) - **current repo 🚀**
+1. 🚀 [web3swift (3.0.6)](https://github.com/web3swift-team/web3swift) - **current repo 🚀**
    - __Web3 implementation in vanilla Swift for iOS ans macOS__
    - `pod 'web3swift'`
         - ✅ Swift implementation of [web3.js](https://github.com/ethereum/web3.js/) functionality :zap:
